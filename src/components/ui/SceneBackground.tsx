@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useAnimationFrame,
@@ -78,7 +78,7 @@ function ShapeItem({
 
   return (
     <motion.div
-      className="absolute"
+      className={`absolute ${index >= 3 ? "hidden md:block" : ""}`}
       style={{
         left: s.left,
         top: s.top,
@@ -163,17 +163,28 @@ function Orb({ o, p, still }: { o: (typeof ORBS)[number]; p: MotionValue<number>
  */
 export default function SceneBackground() {
   const reduce = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const still = Boolean(reduce || isMobile);
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.5 });
   const zero = useMotionValue(0.5);
-  const p = reduce ? zero : smooth;
+  const p = still ? zero : smooth;
 
   const loop = useMotionValue(0);
   const boostRef = useRef(0);
   const lastPosRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (reduce) return;
+    if (still) return;
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const prev = lastPosRef.current;
@@ -185,27 +196,27 @@ export default function SceneBackground() {
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", onPointerMove);
-  }, [reduce]);
+  }, [still]);
 
   useAnimationFrame((_time, delta) => {
-    if (reduce) return;
+    if (still) return;
     const dt = Math.min(delta, 50) / 1000;
     const baseSpeed = 0.035;
     loop.set(loop.get() + dt * (baseSpeed + boostRef.current));
     boostRef.current *= Math.pow(0.92, delta / 16);
   });
 
-  const dotX = useTransform(loop, (loopVal) => (reduce ? "0px" : `${(loopVal * 42) % 34}px`));
+  const dotX = useTransform(loop, (loopVal) => (still ? "0px" : `${(loopVal * 42) % 34}px`));
   const dotY = useTransform(
     [p, loop],
     ([scrollVal, loopVal]: number[]) =>
-      `${-scrollVal * 700 - (reduce ? 0 : (loopVal * 28) % 34)}px`
+      still ? "0px" : `${-scrollVal * 700 - ((loopVal * 28) % 34)}px`
   );
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {ORBS.map((o, i) => (
-        <Orb key={i} o={o} p={p} still={!!reduce} />
+        <Orb key={i} o={o} p={p} still={still} />
       ))}
 
       <motion.div
@@ -223,7 +234,7 @@ export default function SceneBackground() {
       <div className="absolute inset-0" style={{ perspective: 1200 }}>
         <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
           {SHAPES.map((s, i) => (
-            <ShapeItem key={i} s={s} index={i} p={p} loop={loop} still={!!reduce} />
+            <ShapeItem key={i} s={s} index={i} p={p} loop={loop} still={still} />
           ))}
         </div>
       </div>

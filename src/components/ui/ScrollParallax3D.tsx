@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
@@ -8,6 +8,18 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+
+function useIsMobile() {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return mobile;
+}
 
 type ScrollLayerProps = {
   children: ReactNode;
@@ -27,6 +39,7 @@ type ScrollLayerProps = {
 
 /**
  * Lapisan paralaks 3D berbasis scroll dengan pitch, yaw, dan depth scale.
+ * Otomatis ringan di perangkat mobile agar scroll tetap 60fps.
  */
 export function ScrollLayer({
   children,
@@ -38,6 +51,7 @@ export function ScrollLayer({
 }: ScrollLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -58,7 +72,7 @@ export function ScrollLayer({
     pop ? [0.95, 1, 1, 0.97] : [1, 1, 1, 1]
   );
 
-  if (reduce) {
+  if (reduce || mobile) {
     return <div className={className}>{children}</div>;
   }
 
@@ -86,6 +100,7 @@ export function ScrollLand3D({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -102,7 +117,7 @@ export function ScrollLand3D({
   const scale = useTransform(smooth, [0, 1], [0.96, 1]);
   const opacity = useTransform(smooth, [0, 0.3, 1], [0.3, 0.85, 1]);
 
-  if (reduce) {
+  if (reduce || mobile) {
     return <div className={className}>{children}</div>;
   }
 

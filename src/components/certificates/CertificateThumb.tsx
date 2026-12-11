@@ -47,10 +47,9 @@ export default function CertificateThumb({ url, title }: { url: string; title: s
         const wrap = wrapRef.current;
         if (!canvas || !wrap) return;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const targetWidth = Math.max(320, wrap.clientWidth || 360);
+        const targetWidth = 300;
         const baseViewport = page.getViewport({ scale: 1 });
-        const scale = (targetWidth / baseViewport.width) * dpr;
+        const scale = targetWidth / baseViewport.width;
         const viewport = page.getViewport({ scale });
 
         canvas.width = viewport.width;
