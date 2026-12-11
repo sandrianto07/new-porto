@@ -21,14 +21,29 @@ import { useLang } from "@/components/providers/LanguageProvider";
 
 const TRACKS = [
   {
-    title: "TULUS — Teh Hijau",
-    src: "/audio/TULUS - Teh Hijau.mp3",
+    title: "Cincin — Hindia",
+    src: "/audio/Hindia - Cincin.mp3",
   },
   {
-    title: "DJ Temanku Pada Jahat Tante",
-    src: "/audio/DJ TEMANKU PADA JAHAT TANTE.mp3",
+    title: "everything u are — Hindia",
+    src: "/audio/Hindia - everything u are.mp3",
+  },
+  {
+    title: "Membasuh — Hindia ft. Rara Sekar",
+    src: "/audio/Hindia ft. Rara Sekar - Membasuh.mp3",
+  },
+  {
+    title: "Teh Hijau — TULUS",
+    src: "/audio/TULUS - Teh Hijau.mp3",
   },
 ] as const;
+
+function formatTime(sec: number) {
+  if (!Number.isFinite(sec) || sec <= 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
 
 type FontScale = "normal" | "large" | "xlarge";
 
@@ -49,6 +64,8 @@ export default function AccessibilityWidget() {
   const audioEnabledRef = useRef(true);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.8);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   const currentTrack = TRACKS[trackIndex];
 
@@ -125,6 +142,8 @@ export default function AccessibilityWidget() {
   const switchTrack = (delta: number) => {
     const nextIdx = (trackIndex + delta + TRACKS.length) % TRACKS.length;
     setTrackIndex(nextIdx);
+    setCurrentTime(0);
+    setDuration(0);
     setAudioEnabled(true);
     audioEnabledRef.current = true;
 
@@ -258,6 +277,7 @@ export default function AccessibilityWidget() {
           off: "Mati",
           prevTrack: "Lagu sebelumnya",
           nextTrack: "Lagu berikutnya",
+          seek: "Durasi lagu",
           volume: "Volume",
           font: "Ukuran Font",
           normal: "Normal",
@@ -279,6 +299,7 @@ export default function AccessibilityWidget() {
           off: "Off",
           prevTrack: "Previous track",
           nextTrack: "Next track",
+          seek: "Track progress",
           volume: "Volume",
           font: "Font Size",
           normal: "Normal",
@@ -297,6 +318,9 @@ export default function AccessibilityWidget() {
       <audio
         ref={audioRef}
         preload="metadata"
+        onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
+        onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
+        onDurationChange={() => setDuration(audioRef.current?.duration || 0)}
         onEnded={() => switchTrack(1)}
       />
 
@@ -382,7 +406,30 @@ export default function AccessibilityWidget() {
                     </div>
                   </div>
 
-                  <div className="mt-2.5 flex items-center gap-2.5">
+                  {/* Bar durasi lagu */}
+                  <div className="mt-2.5">
+                    <input
+                      type="range"
+                      min={0}
+                      max={duration || 100}
+                      step={0.5}
+                      value={duration ? Math.min(currentTime, duration) : 0}
+                      disabled={!duration}
+                      onChange={(e) => {
+                        const next = Number(e.target.value);
+                        setCurrentTime(next);
+                        if (audioRef.current) audioRef.current.currentTime = next;
+                      }}
+                      aria-label={labels.seek}
+                      className="h-1.5 w-full cursor-pointer accent-[#f0a0b5] disabled:cursor-default disabled:opacity-50"
+                    />
+                    <div className="mt-1 flex justify-between font-mono text-[10px] text-[#b9a3aa]">
+                      <span>{formatTime(currentTime)}</span>
+                      <span>{formatTime(duration)}</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-2 flex items-center gap-2.5">
                     <span className="text-[11px] text-[#b9a3aa]">{labels.volume}</span>
                     <input
                       type="range"
