@@ -92,33 +92,54 @@ export default function AccessibilityWidget() {
     }
   }, [volume]);
 
-  // Pilih lagu awal secara acak & putar otomatis saat halaman dibuka
+  // Pilih lagu awal yang berbeda dari reload sebelumnya & putar saat interaksi pertama
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    const randomIdx = Math.floor(Math.random() * TRACKS.length);
+    let lastIdx = -1;
+    try {
+      const saved = Number(localStorage.getItem("last-track-idx"));
+      if (Number.isInteger(saved) && saved >= 0 && saved < TRACKS.length) {
+        lastIdx = saved;
+      }
+    } catch {}
+
+    const pool = TRACKS.map((_, i) => i).filter((i) => i !== lastIdx);
+    const randomIdx = pool[Math.floor(Math.random() * pool.length)] ?? 0;
+
+    try {
+      localStorage.setItem("last-track-idx", String(randomIdx));
+    } catch {}
+
+    audio.preload = "auto";
     audio.src = encodeURI(TRACKS[randomIdx].src);
     audio.volume = volume;
+    audio.load();
 
     const rafId = requestAnimationFrame(() => setTrackIndex(randomIdx));
     let unlocked = false;
 
     const cleanup = () => {
-      window.removeEventListener("click", onFirstInteraction);
-      window.removeEventListener("touchend", onFirstInteraction);
-      window.removeEventListener("keydown", onFirstInteraction);
+      document.removeEventListener("pointerdown", onFirstInteraction, true);
+      document.removeEventListener("click", onFirstInteraction, true);
+      document.removeEventListener("touchend", onFirstInteraction, true);
+      document.removeEventListener("keydown", onFirstInteraction, true);
     };
 
-    const tryPlay = async () => {
+    const tryPlay = () => {
       if (!audioEnabledRef.current || unlocked) return;
-      try {
-        await audio.play();
-        setPlaying(true);
-        unlocked = true;
-        cleanup();
-      } catch {
-        setPlaying(false);
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            setPlaying(true);
+            unlocked = true;
+            cleanup();
+          })
+          .catch(() => {
+            setPlaying(false);
+          });
       }
     };
 
@@ -128,9 +149,10 @@ export default function AccessibilityWidget() {
 
     tryPlay();
 
-    window.addEventListener("click", onFirstInteraction, { passive: true });
-    window.addEventListener("touchend", onFirstInteraction, { passive: true });
-    window.addEventListener("keydown", onFirstInteraction, { passive: true });
+    document.addEventListener("pointerdown", onFirstInteraction, { capture: true, passive: true });
+    document.addEventListener("click", onFirstInteraction, { capture: true, passive: true });
+    document.addEventListener("touchend", onFirstInteraction, { capture: true, passive: true });
+    document.addEventListener("keydown", onFirstInteraction, { capture: true, passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -146,6 +168,9 @@ export default function AccessibilityWidget() {
     setDuration(0);
     setAudioEnabled(true);
     audioEnabledRef.current = true;
+    try {
+      localStorage.setItem("last-track-idx", String(nextIdx));
+    } catch {}
 
     const audio = audioRef.current;
     if (!audio) return;
@@ -317,7 +342,7 @@ export default function AccessibilityWidget() {
     <>
       <audio
         ref={audioRef}
-        preload="metadata"
+        preload="auto"
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
         onDurationChange={() => setDuration(audioRef.current?.duration || 0)}
