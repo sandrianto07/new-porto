@@ -132,6 +132,7 @@ export default function AccessibilityWidget() {
     if (!audio) return;
     audio.src = encodeURI(TRACKS[nextIdx].src);
     audio.volume = volume;
+    audio.load();
     audio
       .play()
       .then(() => setPlaying(true))
@@ -295,7 +296,6 @@ export default function AccessibilityWidget() {
     <>
       <audio
         ref={audioRef}
-        src={encodeURI(currentTrack.src)}
         preload="metadata"
         onEnded={() => switchTrack(1)}
       />
