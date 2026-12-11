@@ -7,7 +7,10 @@ import {
   AudioLines,
   Contrast,
   Link2,
+  Music,
   RotateCcw,
+  SkipBack,
+  SkipForward,
   Sparkles,
   Type,
   Volume2,
@@ -15,6 +18,17 @@ import {
   X,
 } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
+
+const TRACKS = [
+  {
+    title: "TULUS — Teh Hijau",
+    src: "/audio/TULUS - Teh Hijau.mp3",
+  },
+  {
+    title: "DJ Temanku Pada Jahat Tante",
+    src: "/audio/DJ TEMANKU PADA JAHAT TANTE.mp3",
+  },
+] as const;
 
 type FontScale = "normal" | "large" | "xlarge";
 
@@ -30,9 +44,13 @@ export default function AccessibilityWidget() {
 
   // Audio state
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [trackIndex, setTrackIndex] = useState(0);
   const [audioEnabled, setAudioEnabled] = useState(true);
+  const audioEnabledRef = useRef(true);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.8);
+
+  const currentTrack = TRACKS[trackIndex];
 
   // Accessibility state
   const [fontScale, setFontScale] = useState<FontScale>("normal");
@@ -57,41 +75,68 @@ export default function AccessibilityWidget() {
     }
   }, [volume]);
 
-  // Putar musik otomatis saat halaman dibuka (dengan fallback interaksi pertama jika diblokir browser)
+  // Pilih lagu awal secara acak & putar otomatis saat halaman dibuka
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+
+    const randomIdx = Math.floor(Math.random() * TRACKS.length);
+    audio.src = encodeURI(TRACKS[randomIdx].src);
     audio.volume = volume;
 
+    const rafId = requestAnimationFrame(() => setTrackIndex(randomIdx));
     let unlocked = false;
 
+    const cleanup = () => {
+      window.removeEventListener("click", onFirstInteraction);
+      window.removeEventListener("touchend", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
+    };
+
     const tryPlay = async () => {
-      if (!audioEnabled) return;
+      if (!audioEnabledRef.current || unlocked) return;
       try {
         await audio.play();
         setPlaying(true);
         unlocked = true;
+        cleanup();
       } catch {
         setPlaying(false);
       }
     };
 
-    tryPlay();
-
     const onFirstInteraction = () => {
-      if (unlocked || !audioEnabled) return;
       tryPlay();
     };
 
-    window.addEventListener("pointerdown", onFirstInteraction, { once: true });
-    window.addEventListener("keydown", onFirstInteraction, { once: true });
+    tryPlay();
+
+    window.addEventListener("click", onFirstInteraction, { passive: true });
+    window.addEventListener("touchend", onFirstInteraction, { passive: true });
+    window.addEventListener("keydown", onFirstInteraction, { passive: true });
 
     return () => {
-      window.removeEventListener("pointerdown", onFirstInteraction);
-      window.removeEventListener("keydown", onFirstInteraction);
+      cancelAnimationFrame(rafId);
+      cleanup();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const switchTrack = (delta: number) => {
+    const nextIdx = (trackIndex + delta + TRACKS.length) % TRACKS.length;
+    setTrackIndex(nextIdx);
+    setAudioEnabled(true);
+    audioEnabledRef.current = true;
+
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.src = encodeURI(TRACKS[nextIdx].src);
+    audio.volume = volume;
+    audio
+      .play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
+  };
 
   const toggleAudio = async () => {
     const audio = audioRef.current;
@@ -101,8 +146,10 @@ export default function AccessibilityWidget() {
       audio.pause();
       setPlaying(false);
       setAudioEnabled(false);
+      audioEnabledRef.current = false;
     } else {
       setAudioEnabled(true);
+      audioEnabledRef.current = true;
       try {
         await audio.play();
         setPlaying(true);
@@ -208,6 +255,8 @@ export default function AccessibilityWidget() {
           music: "Musik Latar",
           on: "Aktif",
           off: "Mati",
+          prevTrack: "Lagu sebelumnya",
+          nextTrack: "Lagu berikutnya",
           volume: "Volume",
           font: "Ukuran Font",
           normal: "Normal",
@@ -227,6 +276,8 @@ export default function AccessibilityWidget() {
           music: "Background Music",
           on: "On",
           off: "Off",
+          prevTrack: "Previous track",
+          nextTrack: "Next track",
           volume: "Volume",
           font: "Font Size",
           normal: "Normal",
@@ -242,7 +293,12 @@ export default function AccessibilityWidget() {
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/audio.mp3" loop preload="auto" />
+      <audio
+        ref={audioRef}
+        src={encodeURI(currentTrack.src)}
+        preload="metadata"
+        onEnded={() => switchTrack(1)}
+      />
 
       <div className="fixed bottom-6 left-5 z-40 sm:bottom-8 sm:left-8">
         <AnimatePresence>
@@ -295,6 +351,35 @@ export default function AccessibilityWidget() {
                     >
                       {playing ? labels.on : labels.off}
                     </button>
+                  </div>
+
+                  <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/25 px-2.5 py-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <Music size={12} className="shrink-0 text-[#f0a0b5]" />
+                      <span className="truncate text-[11px] font-medium text-[#d9c6cc]">
+                        {currentTrack.title}
+                      </span>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => switchTrack(-1)}
+                        aria-label={labels.prevTrack}
+                        title={labels.prevTrack}
+                        className="rounded-lg p-1 text-[#b9a3aa] transition hover:bg-white/10 hover:text-white"
+                      >
+                        <SkipBack size={13} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => switchTrack(1)}
+                        aria-label={labels.nextTrack}
+                        title={labels.nextTrack}
+                        className="rounded-lg p-1 text-[#b9a3aa] transition hover:bg-white/10 hover:text-white"
+                      >
+                        <SkipForward size={13} />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="mt-2.5 flex items-center gap-2.5">
