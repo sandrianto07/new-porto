@@ -4,8 +4,8 @@ export const PROFILE = {
   name: "Bagas Sandrianto Siregar",
   nickname: "Bagas",
   role: {
-    id: "Web Developer & Mahasiswa Teknik Informatika",
-    en: "Web Developer & Informatics Student",
+    id: "Vibe Coder & Mahasiswa Teknik Informatika",
+    en: "Vibe Coder & Informatics Student",
   } satisfies Localized,
   location: {
     id: "Bojonegoro, Jawa Timur, Indonesia",

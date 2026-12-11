@@ -133,6 +133,7 @@ export default function FolderArchive() {
                 id: p.id,
                 title: pick(p.name, lang),
                 subtitle: pick(p.type, lang),
+                image: p.image,
               }))}
               selected={isOpen}
               onToggle={() => setSelected(isOpen ? null : f.id)}

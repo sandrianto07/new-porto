@@ -1,10 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Folder } from "lucide-react";
+import CertificateThumb from "@/components/certificates/CertificateThumb";
 
-export type FolderPaper = { id: string | number; title: string; subtitle?: string };
+export type FolderPaper = {
+  id: string | number;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  pdfUrl?: string;
+};
 
 type Props = {
   title: string;
@@ -22,7 +30,7 @@ type Props = {
 
 /**
  * Folder 3D lurus & ringkas.
- * Hover = sampul terbuka sedikit & isi menyebar kiri-tengah-kanan.
+ * Hover = sampul terbuka sedikit & isi pratinjau menyebar kiri-tengah-kanan.
  * Klik = terbuka penuh / tutup.
  */
 export default function Folder3D({
@@ -88,11 +96,11 @@ export default function Folder3D({
               />
             </div>
 
-            {/* kertas kipas kiri-tengah-kanan */}
+            {/* kertas pratinjau kipas kiri-tengah-kanan */}
             {list.map((p, i) => {
               const offset = i - mid;
               const arch = Math.max(0, mid - Math.abs(offset));
-              const y = selected ? -(52 + arch * 10) : peek ? -(38 + arch * 9) : 0;
+              const y = selected ? -(54 + arch * 10) : peek ? -(42 + arch * 9) : 0;
               const x = selected ? offset * 20 : peek ? offset * 17 : 0;
               const rotateZ = selected ? offset * 5.5 : peek ? offset * 4.5 : 0;
 
@@ -103,15 +111,35 @@ export default function Folder3D({
                   animate={{ x, y, rotateZ }}
                   transition={transition}
                   style={{ z: 6 + i * 5, transformOrigin: "50% 90%" }}
-                  className="absolute inset-x-6 bottom-[24px] h-[142px] rounded-xl border border-black/10 bg-[#f6ecef] p-2.5 text-[#2a0d16] shadow-md"
+                  className="absolute inset-x-6 bottom-[24px] h-[142px] overflow-hidden rounded-xl border border-black/15 bg-[#f6ecef] p-1.5 text-[#2a0d16] shadow-lg"
                 >
-                  <p className="truncate text-[11px] font-bold">{p.title}</p>
-                  {p.subtitle && (
-                    <p className="mt-0.5 truncate text-[10px] text-[#6b4a55]">{p.subtitle}</p>
+                  {p.image ? (
+                    <div className="relative h-[96px] w-full overflow-hidden rounded-lg bg-[#12090c]">
+                      <Image
+                        src={p.image}
+                        alt={p.title}
+                        fill
+                        sizes="220px"
+                        className="select-none object-cover object-top"
+                        draggable={false}
+                      />
+                    </div>
+                  ) : p.pdfUrl ? (
+                    <div className="overflow-hidden rounded-lg">
+                      <CertificateThumb url={p.pdfUrl} title={p.title} />
+                    </div>
+                  ) : (
+                    <div className="mt-2 space-y-1.5 px-1.5">
+                      <div className="h-1.5 w-3/4 rounded bg-[#2a0d16]/15" />
+                      <div className="h-1.5 w-1/2 rounded bg-[#2a0d16]/15" />
+                    </div>
                   )}
-                  <div className="mt-2.5 space-y-1">
-                    <div className="h-1 w-3/4 rounded bg-[#2a0d16]/15" />
-                    <div className="h-1 w-1/2 rounded bg-[#2a0d16]/15" />
+
+                  <div className="mt-1.5 px-1">
+                    <p className="truncate text-[10px] font-bold leading-tight">{p.title}</p>
+                    {p.subtitle && (
+                      <p className="truncate text-[9px] text-[#6b4a55]">{p.subtitle}</p>
+                    )}
                   </div>
                 </motion.div>
               );

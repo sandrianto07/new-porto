@@ -13,9 +13,9 @@ import { DICT, type Dict, type Lang } from "@/lib/i18n";
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 
 const LanguageContext = createContext<Ctx>({
-  lang: "id",
+  lang: "en",
   setLang: () => {},
-  t: DICT.id,
+  t: DICT.en,
 });
 
 const listeners = new Set<() => void>();
@@ -33,13 +33,12 @@ function getSnapshot(): Lang {
   try {
     const saved = localStorage.getItem("lang");
     if (saved === "id" || saved === "en") return saved;
-    if (!navigator.language.toLowerCase().startsWith("id")) return "en";
   } catch {}
-  return "id";
+  return "en";
 }
 
 function getServerSnapshot(): Lang {
-  return "id";
+  return "en";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

@@ -7,6 +7,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Tilt3D, { Depth } from "@/components/ui/Tilt3D";
 import Folder3D from "@/components/ui/Folder3D";
+import { ScrollLayer } from "@/components/ui/ScrollParallax3D";
 import CertificateThumb from "@/components/certificates/CertificateThumb";
 import CertificatePreviewModal, {
   type PreviewCert,
@@ -299,9 +300,12 @@ export default function CertificateSection() {
   return (
     <section id="certificates" className="section-padding">
       <div className="container-main">
-        <SectionHeading title={t.certificates.title} description={t.certificates.desc} />
+        <ScrollLayer speed={-12}>
+          <SectionHeading title={t.certificates.title} description={t.certificates.desc} />
+        </ScrollLayer>
 
-        <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ScrollLayer speed={14}>
+          <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {CERTIFICATE_FOLDERS.map((folder, index) => {
             const isOpen = selected === folder.id;
             const title = pick(folder.title, lang);
@@ -317,6 +321,7 @@ export default function CertificateSection() {
                     id: c.id,
                     title: pick(c.title, lang),
                     subtitle: `${pick(c.issuer, lang)}, ${c.year}`,
+                    pdfUrl: c.url,
                   }))}
                   selected={isOpen}
                   onToggle={() => {
@@ -330,7 +335,8 @@ export default function CertificateSection() {
               </Reveal>
             );
           })}
-        </div>
+          </div>
+        </ScrollLayer>
 
         <div ref={panelRef} id="certificate-panel" className="scroll-mt-28" style={{ perspective: 1200 }}>
           <AnimatePresence mode="wait">

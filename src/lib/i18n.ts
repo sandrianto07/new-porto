@@ -19,8 +19,8 @@ const id = {
     language: "Bahasa",
   },
   hero: {
-    badge: "Portofolio 2026",
-    role: "Web Developer",
+    badge: "Terbuka untuk Kolaborasi",
+    role: "Vibe Coder",
     explore: "Lihat Karya",
     contact: "Hubungi Saya",
     hint: "Gerakkan kursor untuk memutar scene.",
@@ -107,8 +107,8 @@ const en: Dict = {
     language: "Language",
   },
   hero: {
-    badge: "Portofolio 2026",
-    role: "Web Developer",
+    badge: "Available for Projects",
+    role: "Vibe Coder",
     explore: "Explore My Work",
     contact: "Contact Me",
     hint: "Move your cursor to rotate the scene.",

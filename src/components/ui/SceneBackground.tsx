@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import {
   motion,
+  useAnimationFrame,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -17,7 +19,7 @@ type Shape = {
   size: number;
   z: number;
   travel: number; // total gerak vertikal (px) sepanjang scroll
-  spin: number; // total putaran (derajat) sepanjang scroll
+  spin: number; // total putaran (derajat) sepanjang scroll & loop
   rx: number;
   ry: number;
   float: number;
@@ -41,15 +43,52 @@ const CUBE_FACES = [
   "rotateX(-90deg)",
 ];
 
-function ShapeItem({ s, p, still }: { s: Shape; p: MotionValue<number>; still: boolean }) {
-  const y = useTransform(p, [0, 1], [-s.travel / 2, s.travel / 2]);
-  const rotateX = useTransform(p, [0, 1], [s.rx, s.rx + s.spin]);
-  const rotateY = useTransform(p, [0, 1], [s.ry, s.ry - s.spin * 1.2]);
+function ShapeItem({
+  s,
+  index,
+  p,
+  loop,
+  still,
+}: {
+  s: Shape;
+  index: number;
+  p: MotionValue<number>;
+  loop: MotionValue<number>;
+  still: boolean;
+}) {
+  const phase = index * 1.15;
+  const x = useTransform(loop, (loopVal) =>
+    still ? 0 : Math.sin(loopVal * 1.4 + phase) * 38
+  );
+  const y = useTransform(
+    [p, loop],
+    ([scrollVal, loopVal]: number[]) =>
+      -s.travel / 2 +
+      scrollVal * s.travel +
+      (still ? 0 : Math.cos(loopVal * 1.1 + phase) * 32)
+  );
+  const rotateX = useTransform(
+    [p, loop],
+    ([scrollVal, loopVal]: number[]) => s.rx + scrollVal * s.spin + loopVal * (s.spin * 0.45)
+  );
+  const rotateY = useTransform(
+    [p, loop],
+    ([scrollVal, loopVal]: number[]) => s.ry - scrollVal * s.spin * 1.2 - loopVal * (s.spin * 0.55)
+  );
 
   return (
     <motion.div
       className="absolute"
-      style={{ left: s.left, top: s.top, width: s.size, height: s.size, y, z: s.z, transformStyle: "preserve-3d" }}
+      style={{
+        left: s.left,
+        top: s.top,
+        width: s.size,
+        height: s.size,
+        x,
+        y,
+        z: s.z,
+        transformStyle: "preserve-3d",
+      }}
     >
       <motion.div
         className="relative h-full w-full"
@@ -58,7 +97,7 @@ function ShapeItem({ s, p, still }: { s: Shape; p: MotionValue<number>; still: b
         <motion.div
           className="absolute inset-0"
           style={{ transformStyle: "preserve-3d" }}
-          animate={still ? undefined : { y: [0, -16, 0] }}
+          animate={still ? undefined : { y: [0, -18, 0] }}
           transition={{ duration: s.float, repeat: Infinity, ease: "easeInOut" }}
         >
           {s.kind === "cube" &&
@@ -118,14 +157,50 @@ function Orb({ o, p, still }: { o: (typeof ORBS)[number]; p: MotionValue<number>
   );
 }
 
-/** Latar tetap (fixed): orb, grid titik, dan bentuk 3D yang bergerak & berputar mengikuti scroll. */
+/**
+ * Latar tetap (fixed): orb, grid titik, dan bentuk 3D yang selalu berputar looping
+ * serta dipercepat saat kursor digerakkan.
+ */
 export default function SceneBackground() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.5 });
   const zero = useMotionValue(0.5);
   const p = reduce ? zero : smooth;
-  const dotY = useTransform(p, [0, 1], ["0px", "-700px"]);
+
+  const loop = useMotionValue(0);
+  const boostRef = useRef(0);
+  const lastPosRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (reduce) return;
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const prev = lastPosRef.current;
+      lastPosRef.current = { x: e.clientX, y: e.clientY };
+      if (!prev) return;
+      const dist = Math.hypot(e.clientX - prev.x, e.clientY - prev.y);
+      boostRef.current = Math.min(0.22, boostRef.current + dist * 0.0018);
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onPointerMove);
+  }, [reduce]);
+
+  useAnimationFrame((_time, delta) => {
+    if (reduce) return;
+    const dt = Math.min(delta, 50) / 1000;
+    const baseSpeed = 0.035;
+    loop.set(loop.get() + dt * (baseSpeed + boostRef.current));
+    boostRef.current *= Math.pow(0.92, delta / 16);
+  });
+
+  const dotX = useTransform(loop, (loopVal) => (reduce ? "0px" : `${(loopVal * 42) % 34}px`));
+  const dotY = useTransform(
+    [p, loop],
+    ([scrollVal, loopVal]: number[]) =>
+      `${-scrollVal * 700 - (reduce ? 0 : (loopVal * 28) % 34)}px`
+  );
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -138,6 +213,7 @@ export default function SceneBackground() {
         style={{
           backgroundImage: "radial-gradient(rgba(240,160,181,.2) 1px, transparent 1px)",
           backgroundSize: "34px 34px",
+          backgroundPositionX: dotX,
           backgroundPositionY: dotY,
           maskImage: "radial-gradient(ellipse at center, black 30%, transparent 80%)",
           WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 80%)",
@@ -147,7 +223,7 @@ export default function SceneBackground() {
       <div className="absolute inset-0" style={{ perspective: 1200 }}>
         <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
           {SHAPES.map((s, i) => (
-            <ShapeItem key={i} s={s} p={p} still={!!reduce} />
+            <ShapeItem key={i} s={s} index={i} p={p} loop={loop} still={!!reduce} />
           ))}
         </div>
       </div>

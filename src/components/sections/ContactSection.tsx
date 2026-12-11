@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Tilt3D, { Depth } from "@/components/ui/Tilt3D";
+import { ScrollLayer } from "@/components/ui/ScrollParallax3D";
 import { SOCIAL_ICON_MAP, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { pick } from "@/lib/i18n";
@@ -14,40 +15,45 @@ export default function ContactSection() {
     <section id="contact" className="section-padding">
       <div className="container-main grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <h2 className="text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            {t.contact.title1}
-            <br />
-            <span className="text-[#f0a0b5]">{t.contact.title2}</span>
-          </h2>
-          <p className="mt-5 max-w-md text-sm leading-7 text-[#b9a3aa] sm:text-base">
-            {t.contact.desc}
-          </p>
+          <ScrollLayer speed={-12}>
+            <h2 className="text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              {t.contact.title1}
+              <br />
+              <span className="text-[#f0a0b5]">{t.contact.title2}</span>
+            </h2>
+            <p className="mt-5 max-w-md text-sm leading-7 text-[#b9a3aa] sm:text-base">
+              {t.contact.desc}
+            </p>
+          </ScrollLayer>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={`https://wa.me/${PROFILE.whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#8c2347] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-8px_rgba(140,35,71,.75)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              {t.contact.whatsappCta}
-              <ArrowUpRight size={16} />
-            </a>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-[#f6ecef] transition hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
-            >
-              <Mail size={16} />
-              {t.contact.emailCta}
-            </a>
-          </div>
+          <ScrollLayer speed={26} tilt={4} pop={false} className="mt-8">
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`https://wa.me/${PROFILE.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#8c2347] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-8px_rgba(140,35,71,.75)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                {t.contact.whatsappCta}
+                <ArrowUpRight size={16} />
+              </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-[#f6ecef] transition hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
+              >
+                <Mail size={16} />
+                {t.contact.emailCta}
+              </a>
+            </div>
+          </ScrollLayer>
         </div>
 
-        <Tilt3D
-          max={8}
-          className="space-y-5 rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2a1620] to-[#170c10] p-6 text-sm sm:p-8"
-        >
+        <ScrollLayer speed={-22} tilt={7} tiltY={-5}>
+          <Tilt3D
+            max={8}
+            className="space-y-5 rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2a1620] to-[#170c10] p-6 text-sm sm:p-8"
+          >
           <Depth z={35}>
             <a
               href={`mailto:${PROFILE.email}`}
@@ -111,7 +117,8 @@ export default function ContactSection() {
               </a>
             </div>
           </Depth>
-        </Tilt3D>
+          </Tilt3D>
+        </ScrollLayer>
       </div>
     </section>
   );
