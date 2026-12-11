@@ -379,7 +379,7 @@ export default function CertificateSection() {
                             <button
                               type="button"
                               onClick={() => setPreviewIndex(i)}
-                              className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-black/50 opacity-0 backdrop-blur-[2px] transition duration-200 group-hover:opacity-100 focus-visible:opacity-100"
+                              className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-black/25 opacity-100 transition duration-200 focus-visible:opacity-100 sm:bg-black/50 sm:opacity-0 sm:backdrop-blur-[2px] sm:group-hover:opacity-100"
                             >
                               <span className="inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-[#a62b57]">
                                 <Eye size={14} /> {t.certificates.view}

@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container-main flex flex-col justify-between gap-6 py-9 sm:flex-row sm:items-center">
         <div>
           <ScrollLink id="home" className="text-lg font-black">
-            BS<span className="text-[#f0a0b5]">.</span>
+            Sandronnn<span className="text-[#f0a0b5]">.</span>
           </ScrollLink>
           <p className="mt-1 text-xs text-[#b9a3aa]">
             © {new Date().getFullYear()} {PROFILE.name}. {t.footer.rights}

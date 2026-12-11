@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8c2347" />
+      <stop offset="100%" stop-color="#2a0d16" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#f0a0b5" stroke-opacity="0.35" stroke-width="2" />
+  <text
+    x="28"
+    y="45"
+    text-anchor="middle"
+    fill="#fbeff2"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="38"
+    font-weight="900"
+  >
+    S
+  </text>
+  <circle cx="48" cy="43" r="4.5" fill="#f0a0b5" />
+</svg>

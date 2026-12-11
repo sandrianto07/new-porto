@@ -24,7 +24,7 @@ export default function AboutSection() {
             <Tilt3D
               wrapperClassName="h-full"
               max={8}
-              className="h-full rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2e1520] to-[#170c10] p-8 sm:p-12"
+              className="h-full rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2e1520] to-[#170c10] p-6 sm:p-10"
             >
               <Depth z={40}>
                 <p className="whitespace-pre-line text-base leading-8 text-[#f6ecef] sm:text-lg">

@@ -72,7 +72,7 @@ export default function Navbar() {
         }`}
       >
         <ScrollLink id="home" className="text-sm font-black tracking-tight">
-          BS<span className="text-[#f0a0b5]">.</span>
+          Sandronnn<span className="text-[#f0a0b5]">.</span>
         </ScrollLink>
 
         <div className="hidden items-center gap-1 md:flex">

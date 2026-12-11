@@ -121,7 +121,7 @@ export default function HeroSection() {
 
           <motion.h1
             style={{ textShadow }}
-            className="text-5xl font-black leading-[0.95] tracking-[-0.05em] text-[#fbeff2] sm:text-6xl xl:text-[5.4rem]"
+            className="text-[2.6rem] font-black leading-[0.95] tracking-[-0.05em] text-[#fbeff2] sm:text-6xl xl:text-[5.4rem]"
           >
             Bagas
             <br />
@@ -191,12 +191,14 @@ export default function HeroSection() {
                         fill
                         priority
                         sizes="(min-width: 1024px) 320px, 70vw"
-                        className="object-cover object-top"
+                        className="origin-center -translate-y-11 scale-[1.32] object-cover object-top"
                         onError={() => setPhotoOk(false)}
                       />
                     ) : (
-                      <div className="grid h-full place-items-center">
-                        <span className="text-[7rem] font-black tracking-[-0.08em] text-white/90">BS</span>
+                      <div className="grid h-full place-items-center px-4 text-center">
+                        <span className="text-3xl font-black tracking-tight text-white/90 sm:text-4xl">
+                          Sandronnn
+                        </span>
                       </div>
                     )}
                     <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2a0d16] to-transparent" />
@@ -208,7 +210,7 @@ export default function HeroSection() {
                   <p className="mt-1 text-xs text-white/75">{pick(PROFILE.location, lang)}</p>
                 </Depth>
                 <Depth z={115} className="absolute left-6 top-6 rounded-full bg-black/40 px-3 py-1 text-xs font-bold">
-                  BS
+                  Sandronnn
                 </Depth>
               </div>
 
@@ -217,7 +219,7 @@ export default function HeroSection() {
                 style={{ z: 120 }}
                 animate={reduce ? undefined : { y: [0, -8, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-[4%] bottom-[5%] w-[46%] rounded-2xl border border-white/10 bg-[#170c10] p-3 shadow-2xl"
+                className="absolute bottom-[4%] left-0 w-[56%] overflow-hidden rounded-2xl border border-white/10 bg-[#170c10] p-2.5 shadow-2xl sm:-left-[4%] sm:w-[46%] sm:p-3"
               >
                 <div className="mb-2 flex gap-1.5">
                   <i className="h-2 w-2 rounded-full bg-[#f0a0b5]" />
@@ -241,7 +243,7 @@ export default function HeroSection() {
                   style={{ z }}
                   animate={reduce ? undefined : { y: [0, -12, 0] }}
                   transition={{ duration: dur, repeat: Infinity, ease: "easeInOut" }}
-                  className={`absolute ${pos} flex items-center gap-2 rounded-full border border-white/15 bg-[#241218] px-4 py-2.5 text-xs font-semibold shadow-xl`}
+                  className={`absolute ${pos} flex items-center gap-1.5 rounded-full border border-white/15 bg-[#241218] px-3 py-1.5 text-[11px] font-semibold shadow-xl sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs`}
                 >
                   <Icon size={14} className="text-[#f0a0b5]" /> {label}
                 </motion.div>
@@ -251,7 +253,7 @@ export default function HeroSection() {
               <motion.div
                 aria-hidden
                 style={{ z: 60, transformStyle: "preserve-3d" }}
-                className="absolute right-[8%] top-[-1%] h-[84px] w-[84px]"
+                className="absolute right-[4%] top-[-1%] h-[84px] w-[84px] scale-75 sm:right-[8%] sm:scale-100"
               >
                 <motion.div
                   className="relative h-full w-full"
