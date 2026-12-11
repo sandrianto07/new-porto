@@ -126,7 +126,7 @@ export default function Folder3D({
                     </div>
                   ) : p.pdfUrl && (hover || selected) ? (
                     <div className="overflow-hidden rounded-lg">
-                      <CertificateThumb url={p.pdfUrl} title={p.title} />
+                      <CertificateThumb url={p.pdfUrl} title={p.title} variant="paper" />
                     </div>
                   ) : p.pdfUrl ? (
                     <div className="flex h-[96px] flex-col justify-between rounded-lg border border-black/10 bg-white/80 p-2">

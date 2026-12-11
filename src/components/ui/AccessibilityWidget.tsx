@@ -20,23 +20,30 @@ import {
 import { useLang } from "@/components/providers/LanguageProvider";
 
 const TRACKS = [
+  { title: "Tarot — Feast", src: "/audio/Feast - Tarot.mp3" },
+  { title: "Penyangkalan — for Revenge", src: "/audio/for Revenge - Penyangkalan.mp3" },
+  { title: "Sadrah — for Revenge", src: "/audio/for Revenge - Sadrah.mp3" },
+  { title: "Serana — For Revenge", src: "/audio/For Revenge - Serana.mp3" },
   {
-    title: "Cincin — Hindia",
-    src: "/audio/Hindia - Cincin.mp3",
+    title: "Jakarta Hari Ini — For Revenge X Stereo Wall",
+    src: "/audio/For Revenge X Stereo Wall - Jakarta Hari Ini.mp3",
   },
-  {
-    title: "everything u are — Hindia",
-    src: "/audio/Hindia - everything u are.mp3",
-  },
-  {
-    title: "Membasuh — Hindia ft. Rara Sekar",
-    src: "/audio/Hindia ft. Rara Sekar - Membasuh.mp3",
-  },
-  {
-    title: "Teh Hijau — TULUS",
-    src: "/audio/TULUS - Teh Hijau.mp3",
-  },
+  { title: "Cincin — Hindia", src: "/audio/Hindia - Cincin.mp3" },
+  { title: "Evaluasi — Hindia", src: "/audio/Hindia - Evaluasi.mp3" },
+  { title: "everything u are — Hindia", src: "/audio/Hindia - everything u are.mp3" },
+  { title: "Secukupnya — Hindia", src: "/audio/Hindia - Secukupnya.mp3" },
+  { title: "Membasuh — Hindia ft. Rara Sekar", src: "/audio/Hindia ft. Rara Sekar - Membasuh.mp3" },
+  { title: "Tersimpan — Our Story", src: "/audio/Our Story - Tersimpan.mp3" },
+  { title: "Bila Kau Tak Disampingku — Sheila On 7", src: "/audio/Sheila On 7 - Bila Kau Tak Disampingku.mp3" },
+  { title: "Dan — Sheila On 7", src: "/audio/Sheila on 7 - Dan.mp3" },
+  { title: "Teh Hijau — Tulus", src: "/audio/Tulus - Teh Hijau.mp3" },
+  { title: "Hujan — Utopia", src: "/audio/Utopia - Hujan.mp3" },
 ] as const;
+
+function pickRandomIndex(excludeIdx: number) {
+  const pool = TRACKS.map((_, i) => i).filter((i) => i !== excludeIdx);
+  return pool[Math.floor(Math.random() * pool.length)] ?? 0;
+}
 
 function formatTime(sec: number) {
   if (!Number.isFinite(sec) || sec <= 0) return "0:00";
@@ -66,8 +73,6 @@ export default function AccessibilityWidget() {
   const [volume, setVolume] = useState(0.8);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-
-  const currentTrack = TRACKS[trackIndex];
 
   // Accessibility state
   const [fontScale, setFontScale] = useState<FontScale>("normal");
@@ -105,8 +110,7 @@ export default function AccessibilityWidget() {
       }
     } catch {}
 
-    const pool = TRACKS.map((_, i) => i).filter((i) => i !== lastIdx);
-    const randomIdx = pool[Math.floor(Math.random() * pool.length)] ?? 0;
+    const randomIdx = pickRandomIndex(lastIdx);
 
     try {
       localStorage.setItem("last-track-idx", String(randomIdx));
@@ -161,8 +165,7 @@ export default function AccessibilityWidget() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const switchTrack = (delta: number) => {
-    const nextIdx = (trackIndex + delta + TRACKS.length) % TRACKS.length;
+  const playTrackAt = (nextIdx: number) => {
     setTrackIndex(nextIdx);
     setCurrentTime(0);
     setDuration(0);
@@ -174,6 +177,7 @@ export default function AccessibilityWidget() {
 
     const audio = audioRef.current;
     if (!audio) return;
+    audio.preload = "auto";
     audio.src = encodeURI(TRACKS[nextIdx].src);
     audio.volume = volume;
     audio.load();
@@ -181,6 +185,10 @@ export default function AccessibilityWidget() {
       .play()
       .then(() => setPlaying(true))
       .catch(() => setPlaying(false));
+  };
+
+  const playRandomNext = () => {
+    playTrackAt(pickRandomIndex(trackIndex));
   };
 
   const toggleAudio = async () => {
@@ -300,8 +308,9 @@ export default function AccessibilityWidget() {
           music: "Musik Latar",
           on: "Aktif",
           off: "Mati",
-          prevTrack: "Lagu sebelumnya",
-          nextTrack: "Lagu berikutnya",
+          prevTrack: "Acak lagu sebelumnya",
+          nextTrack: "Acak lagu berikutnya",
+          selectTrack: "Pilih lagu",
           seek: "Durasi lagu",
           volume: "Volume",
           font: "Ukuran Font",
@@ -322,8 +331,9 @@ export default function AccessibilityWidget() {
           music: "Background Music",
           on: "On",
           off: "Off",
-          prevTrack: "Previous track",
-          nextTrack: "Next track",
+          prevTrack: "Shuffle previous",
+          nextTrack: "Shuffle next",
+          selectTrack: "Select track",
           seek: "Track progress",
           volume: "Volume",
           font: "Font Size",
@@ -346,7 +356,7 @@ export default function AccessibilityWidget() {
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
         onDurationChange={() => setDuration(audioRef.current?.duration || 0)}
-        onEnded={() => switchTrack(1)}
+        onEnded={playRandomNext}
       />
 
       <div className="fixed bottom-6 left-5 z-40 sm:bottom-8 sm:left-8">
@@ -403,16 +413,29 @@ export default function AccessibilityWidget() {
                   </div>
 
                   <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/25 px-2.5 py-1.5">
-                    <div className="flex min-w-0 items-center gap-1.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-1.5">
                       <Music size={12} className="shrink-0 text-[#f0a0b5]" />
-                      <span className="truncate text-[11px] font-medium text-[#d9c6cc]">
-                        {currentTrack.title}
-                      </span>
+                      <select
+                        value={trackIndex}
+                        onChange={(e) => playTrackAt(Number(e.target.value))}
+                        aria-label={labels.selectTrack}
+                        className="w-full min-w-0 cursor-pointer truncate bg-transparent text-[11px] font-medium text-[#f6ecef] outline-none"
+                      >
+                        {TRACKS.map((track, idx) => (
+                          <option
+                            key={track.src}
+                            value={idx}
+                            className="bg-[#1b0f14] text-[#f6ecef]"
+                          >
+                            {track.title}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       <button
                         type="button"
-                        onClick={() => switchTrack(-1)}
+                        onClick={playRandomNext}
                         aria-label={labels.prevTrack}
                         title={labels.prevTrack}
                         className="rounded-lg p-1 text-[#b9a3aa] transition hover:bg-white/10 hover:text-white"
@@ -421,7 +444,7 @@ export default function AccessibilityWidget() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => switchTrack(1)}
+                        onClick={playRandomNext}
                         aria-label={labels.nextTrack}
                         title={labels.nextTrack}
                         className="rounded-lg p-1 text-[#b9a3aa] transition hover:bg-white/10 hover:text-white"
