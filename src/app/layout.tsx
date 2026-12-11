@@ -25,11 +25,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sandronn.vercel.ap
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bagas Sandrianto (Sandronnn) | Vibe Coder",
+    default: "Bagas Sandrianto Siregar | Vibe Coder",
     template: "%s | Sandronnn",
   },
   description:
-    "Official portfolio of Bagas Sandrianto Siregar (Sandronnn) — Vibe Coder, Web Developer, Graphic Designer, and Informatics Engineering student at UNUGIRI Bojonegoro.",
+    "Official portfolio of Bagas Sandrianto Siregar — Vibe Coder, Web Developer, Graphic Designer, and Informatics Engineering student at UNUGIRI Bojonegoro.",
   keywords: [
     "Bagas Sandrianto",
     "Bagas Sandrianto Siregar",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Bagas Sandrianto (Sandronnn) | Vibe Coder",
+    title: "Bagas Sandrianto Siregar | Vibe Coder",
     description:
       "Vibe Coder, Web Developer, Graphic Designer & Informatics Engineering student at UNUGIRI Bojonegoro.",
     url: SITE_URL,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bagas Sandrianto (Sandronnn) | Vibe Coder",
+    title: "Bagas Sandrianto Siregar | Vibe Coder",
     description:
       "Vibe Coder, Web Developer, Graphic Designer & Informatics Engineering student at UNUGIRI Bojonegoro.",
     images: ["/images/bagas.jpg"],

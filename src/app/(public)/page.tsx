@@ -10,6 +10,8 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import CertificateSection from "@/components/sections/CertificateSection";
 import ContactSection from "@/components/sections/ContactSection";
 import BackToTop from "@/components/ui/BackToTop";
+import AccessibilityWidget from "@/components/ui/AccessibilityWidget";
+import CookieConsent from "@/components/ui/CookieConsent";
 
 export default function HomePage() {
   return (
@@ -29,6 +31,8 @@ export default function HomePage() {
         <div className="relative z-10">
           <Footer />
         </div>
+        <AccessibilityWidget />
+        <CookieConsent />
         <BackToTop />
       </div>
     </LanguageProvider>

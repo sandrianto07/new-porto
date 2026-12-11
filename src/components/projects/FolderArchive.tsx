@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import Tilt3D, { Depth } from "@/components/ui/Tilt3D";
 import Folder3D from "@/components/ui/Folder3D";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -16,6 +16,7 @@ type Project = {
   description: Localized;
   stack: string[];
   image: string;
+  url: string;
 };
 
 type FolderDef = {
@@ -27,10 +28,13 @@ type FolderDef = {
   projects: Project[];
 };
 
-const ALL_PROJECTS: Project[] = [
+const WEB_PROJECTS: Project[] = [
   {
     id: 1,
-    name: "PSB Al Lathifiyah",
+    name: {
+      id: "PSB — Penerimaan Santri Baru",
+      en: "PSB — New Student Admission",
+    },
     type: { id: "Aplikasi Web", en: "Web Application" },
     description: {
       id: "Platform penerimaan santri baru dengan pengelolaan pendaftaran, administrasi, dan pembayaran.",
@@ -38,9 +42,10 @@ const ALL_PROJECTS: Project[] = [
     },
     stack: ["CodeIgniter 3", "MySQL", "Tailwind CSS"],
     image: "/project/psb.png",
+    url: "https://psb.allathifiyyah.com",
   },
   {
-    id: 4,
+    id: 2,
     name: "ZISCare",
     type: { id: "Aplikasi Web", en: "Web Application" },
     description: {
@@ -49,27 +54,85 @@ const ALL_PROJECTS: Project[] = [
     },
     stack: ["CodeIgniter 3", "Tailwind CSS", "MySQL"],
     image: "/project/ziscare.png",
+    url: "https://ziscare.com",
   },
   {
     id: 3,
-    name: { id: "Pusat Informasi dan Data Internal", en: "Internal Data & Information Center" },
+    name: {
+      id: "SIPA — Sistem Pendataan Alumni",
+      en: "SIPA — Alumni Data System",
+    },
     type: { id: "Sistem Informasi", en: "Information System" },
     description: {
-      id: "Sistem pengelolaan data internal yayasan dan integrasi informasi lembaga.",
-      en: "Internal data management and information integration for the foundation.",
+      id: "Sistem pendataan alumni berbasis web untuk menghimpun, mengelola, dan memperbarui data alumni secara terstruktur.",
+      en: "Web-based alumni data system for collecting, managing, and updating alumni records systematically.",
     },
-    stack: ["PHP", "CodeIgniter 3", "MySQL"],
-    image: "/project/pidi.png",
+    stack: ["CodeIgniter 3", "PHP", "MySQL"],
+    image: "/project/sipa.png",
+    url: "https://sipa.allathifiyyah.com",
   },
 ];
+
+const MAINTENANCE_PROJECTS: Project[] = [
+  {
+    id: 4,
+    name: "Portal YPPTQ Al Lathifiyah Marzuqi",
+    type: { id: "Maintenance & Perawatan", en: "Maintenance & Care" },
+    description: {
+      id: "Pemeliharaan berkala, pembaruan konten, serta penjagaan performa dan keamanan portal utama yayasan.",
+      en: "Routine maintenance, content updates, and performance & security upkeep for the foundation's main portal.",
+    },
+    stack: ["Web Maintenance", "Performance", "Security"],
+    image: "/project/maintenance/portal.png",
+    url: "https://allathifiyyah.com",
+  },
+  {
+    id: 5,
+    name: "SMA Islam Terpadu",
+    type: { id: "Maintenance & Perawatan", en: "Maintenance & Care" },
+    description: {
+      id: "Perawatan website resmi SMA Islam Terpadu, pembaruan informasi akademik, dan optimalisasi tampilan.",
+      en: "Maintenance of the official SMA Islam Terpadu website, academic updates, and UI optimization.",
+    },
+    stack: ["Web Maintenance", "UI Updates", "Monitoring"],
+    image: "/project/maintenance/sma.png",
+    url: "https://sma.allathifiyyah.com",
+  },
+  {
+    id: 6,
+    name: "MTs Tahfidz Al Lathifiyah",
+    type: { id: "Maintenance & Perawatan", en: "Maintenance & Care" },
+    description: {
+      id: "Pengelolaan teknis, perbaikan berkala, dan pemeliharaan website informasi MTs Tahfidz Al Lathifiyah.",
+      en: "Technical management, routine fixes, and ongoing maintenance for the MTs Tahfidz Al Lathifiyah website.",
+    },
+    stack: ["Web Maintenance", "Bug Fixes", "Uptime"],
+    image: "/project/maintenance/mts.png",
+    url: "https://mts.allathifiyyah.com",
+  },
+  {
+    id: 7,
+    name: "Web PPTQ Al Lathifiyah",
+    type: { id: "Maintenance & Perawatan", en: "Maintenance & Care" },
+    description: {
+      id: "Perawatan sistem website PPTQ Al Lathifiyah, pembaruan informasi publik, serta dukungan teknis berkelanjutan.",
+      en: "Ongoing maintenance for the PPTQ Al Lathifiyah website, public updates, and technical support.",
+    },
+    stack: ["Web Maintenance", "Backup", "Technical Support"],
+    image: "/project/maintenance/pondok.png",
+    url: "https://web.allathifiyyah.com",
+  },
+];
+
+const ALL_PROJECTS: Project[] = [...WEB_PROJECTS, ...MAINTENANCE_PROJECTS];
 
 const FOLDERS: FolderDef[] = [
   {
     id: "all-projects",
     title: { id: "Semua Proyek", en: "All Projects" },
     description: {
-      id: "Buka seluruh proyek web dan sistem informasi.",
-      en: "Open all web and information system projects.",
+      id: "Seluruh karya pengembangan web serta website yang saya tangani perawatannya.",
+      en: "All web development projects and websites under my ongoing maintenance.",
     },
     back: "#1b3a4b",
     front: "#2a607a",
@@ -79,23 +142,23 @@ const FOLDERS: FolderDef[] = [
     id: "web-development",
     title: { id: "Pengembangan Web", en: "Web Development" },
     description: {
-      id: "Website dan aplikasi web untuk pengguna nyata.",
-      en: "Websites and web apps built for real users.",
+      id: "Website dan sistem informasi yang dibangun untuk pengguna nyata.",
+      en: "Websites and information systems built for real users.",
     },
     back: "#6e1832",
     front: "#a02c55",
-    projects: ALL_PROJECTS.filter((p) => p.id === 1 || p.id === 4),
+    projects: WEB_PROJECTS,
   },
   {
-    id: "information-systems",
-    title: { id: "Sistem Informasi", en: "Information Systems" },
+    id: "maintenance",
+    title: { id: "Maintenance & Perawatan", en: "Maintenance & Care" },
     description: {
-      id: "Sistem informasi dan pengelolaan data internal lembaga.",
-      en: "Information systems and internal data management for institutions.",
+      id: "Website lembaga yang saya kelola pemeliharaan, pembaruan, dan kestabilannya.",
+      en: "Institutional websites I maintain for stability, updates, and reliability.",
     },
     back: "#3d2a4d",
     front: "#664a80",
-    projects: ALL_PROJECTS.filter((p) => p.id === 3),
+    projects: MAINTENANCE_PROJECTS,
   },
 ];
 
@@ -172,47 +235,63 @@ export default function FolderArchive() {
                 </button>
               </div>
 
-              <div className={`grid gap-5 ${active.projects.length > 1 ? "md:grid-cols-2" : ""}`}>
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {active.projects.map((p, i) => (
                   <motion.div
                     key={p.id}
-                    initial={{ opacity: 0, y: 30, rotateY: -20, transformPerspective: 1000 }}
+                    initial={{ opacity: 0, y: 24, rotateY: -12, transformPerspective: 1000 }}
                     animate={{ opacity: 1, y: 0, rotateY: 0 }}
-                    transition={{ delay: 0.15 + i * 0.1, type: "spring", stiffness: 110, damping: 16 }}
+                    transition={{ delay: 0.06 + i * 0.04, type: "spring", stiffness: 120, damping: 16 }}
                   >
                     <Tilt3D
-                      max={11}
-                      className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a1620] to-[#1f1117] p-6"
+                      max={8}
+                      className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a1620] to-[#1f1117] p-4 transition hover:border-[#f0a0b5]/35"
                     >
-                      <Depth z={25} className="mb-5">
-                        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#12090c]">
-                          <Image
-                            src={p.image}
-                            alt={pick(p.name, lang)}
-                            fill
-                            sizes="(min-width: 768px) 460px, 90vw"
-                            className="select-none object-cover object-top"
-                            draggable={false}
-                          />
-                        </div>
-                      </Depth>
-                      <Depth z={30}>
-                        <span
-                          className="inline-block rounded-full px-3 py-1 text-xs font-semibold text-white"
-                          style={{ background: active.front }}
-                        >
-                          {pick(p.type, lang)}
-                        </span>
-                      </Depth>
-                      <Depth z={55}>
-                        <h4 className="mt-5 text-xl font-bold">{pick(p.name, lang)}</h4>
-                      </Depth>
-                      <Depth z={22}>
-                        <p className="mt-2 text-sm leading-6 text-[#b9a3aa]">{pick(p.description, lang)}</p>
-                      </Depth>
-                      <Depth z={40} className="mt-5 flex flex-wrap gap-2">
+                      <div>
+                        <Depth z={20} className="mb-4">
+                          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#12090c]">
+                            <Image
+                              src={p.image}
+                              alt={pick(p.name, lang)}
+                              fill
+                              sizes="(min-width: 1024px) 320px, (min-width: 768px) 45vw, 90vw"
+                              className="select-none object-cover object-top"
+                              draggable={false}
+                            />
+                            <a
+                              href={p.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-black/25 opacity-100 transition duration-200 focus-visible:opacity-100 sm:bg-black/50 sm:opacity-0 sm:backdrop-blur-[2px] sm:group-hover:opacity-100"
+                            >
+                              <span className="inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-[#a62b57]">
+                                <ExternalLink size={14} /> {t.projects.visit}
+                              </span>
+                            </a>
+                          </div>
+                        </Depth>
+                        <Depth z={25}>
+                          <span
+                            className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white"
+                            style={{ background: active.front }}
+                          >
+                            {pick(p.type, lang)}
+                          </span>
+                          <h4 className="mt-2.5 text-sm font-bold leading-snug sm:text-base">
+                            {pick(p.name, lang)}
+                          </h4>
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#b9a3aa]">
+                            {pick(p.description, lang)}
+                          </p>
+                        </Depth>
+                      </div>
+
+                      <Depth z={30} className="mt-4 flex flex-wrap gap-1.5">
                         {p.stack.map((s) => (
-                          <span key={s} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs">
+                          <span
+                            key={s}
+                            className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px]"
+                          >
                             {s}
                           </span>
                         ))}

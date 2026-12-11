@@ -19,15 +19,21 @@ Bagas Sandrianto Siregar builds functional websites, institutional information s
 - **SD IT Syakur Al Marzuqi** (2011 — 2017): Elementary School (NPSN: 20577738).
 
 ## Experience
-- **Web Developer** at PPTQ Al Lathifiyah Marzuqi (2024 — Present)
+- **Web Developer & Webmaster** at PPTQ Al Lathifiyah Marzuqi (2024 — Present)
 - **Graphic Designer** at PPTQ Al Lathifiyah Marzuqi (2022 — Present)
 - **Robotics Extracurricular Mentor** at MTs Tahfidz Al Lathifiyah (2025 — Present)
 - **IT & Digital Project Developer** — Independent Projects (2024 — Present)
 
 ## Selected Projects
-- **PSB Al Lathifiyah**: New student admission web platform (CodeIgniter 3, MySQL, Tailwind CSS).
-- **ZISCare**: Zakat, infaq, and alms management web application (CodeIgniter 3, Tailwind CSS, MySQL).
-- **Internal Data & Information Center (PIDI)**: Foundation internal data management and information integration system (PHP, CodeIgniter 3, MySQL).
+- **PSB — New Student Admission (Penerimaan Santri Baru)** (https://psb.allathifiyyah.com): New student admission web platform (CodeIgniter 3, MySQL, Tailwind CSS).
+- **ZISCare** (https://ziscare.com): Zakat, infaq, and alms management web application (CodeIgniter 3, Tailwind CSS, MySQL).
+- **SIPA — Alumni Data System (Sistem Pendataan Alumni)** (https://sipa.allathifiyyah.com): Web-based alumni data management system (CodeIgniter 3, PHP, MySQL).
+
+## Website Maintenance & Care
+- **Portal YPPTQ Al Lathifiyah Marzuqi** (https://allathifiyyah.com)
+- **SMA Islam Terpadu** (https://sma.allathifiyyah.com)
+- **MTs Tahfidz Al Lathifiyah** (https://mts.allathifiyyah.com)
+- **Web PPTQ Al Lathifiyah** (https://web.allathifiyyah.com)
 
 ## Certifications
 - **Komdigi (Digital Talent Academy)**: Fundamental & Intermediate Associate Network Administrator (National, 2026).

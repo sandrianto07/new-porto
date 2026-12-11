@@ -64,12 +64,12 @@ export const EXPERIENCES: {
   description: Localized;
 }[] = [
   {
-    role: { id: "Web Developer", en: "Web Developer" },
+    role: { id: "Web Developer & Webmaster", en: "Web Developer & Webmaster" },
     organization: "PPTQ Al Lathifiyah Marzuqi",
     period: { id: "2024 — Sekarang", en: "2024 — Present" },
     description: {
-      id: "Mengembangkan website dan sistem informasi untuk mendukung digitalisasi administrasi serta layanan pesantren.",
-      en: "Developing websites and information systems to support administrative digitalization and Islamic boarding school services.",
+      id: "Mengembangkan website dan sistem informasi sekaligus merawat, memperbarui, serta menjaga kestabilan dan keamanan seluruh situs lembaga.",
+      en: "Developing websites and information systems while maintaining, updating, and ensuring the stability and security of the institution's websites.",
     },
   },
   {
@@ -82,7 +82,7 @@ export const EXPERIENCES: {
     },
   },
   {
-    role: { id: "Pembina Ekstra Robotik", en: "Robotics Extracurricular Mentor" },
+    role: { id: "Pembina Ekstrakurikuler Robotik", en: "Robotics Extracurricular Mentor" },
     organization: "MTs Tahfidz Al Lathifiyah",
     period: { id: "2025 — Sekarang", en: "2025 — Present" },
     description: {

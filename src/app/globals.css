@@ -122,3 +122,51 @@ canvas {
     width: min(100% - 32px, 1180px);
   }
 }
+
+/* Aksesibilitas (tanpa filter pada body agar elemen position: fixed tetap menempel di viewport) */
+html.a11y-high-contrast body,
+html.a11y-high-contrast .bg-\[\#12090c\],
+html.a11y-high-contrast footer {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast h1,
+html.a11y-high-contrast h2,
+html.a11y-high-contrast h3,
+html.a11y-high-contrast h4,
+html.a11y-high-contrast p,
+html.a11y-high-contrast li,
+html.a11y-high-contrast a {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast [class*="text-[#f0a0b5]"] {
+  color: #ffd1df !important;
+}
+
+html.a11y-high-contrast [class*="bg-[#1b0f14]"],
+html.a11y-high-contrast [class*="bg-[#170c10]"],
+html.a11y-high-contrast [class*="from-[#2"],
+html.a11y-high-contrast [class*="from-[#3"] {
+  background: #0a0a0a !important;
+}
+
+html.a11y-high-contrast [class*="border-white/"] {
+  border-color: rgba(255, 209, 223, 0.75) !important;
+}
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-highlight-links a,
+html.a11y-highlight-links button {
+  outline: 1.5px solid rgba(240, 160, 181, 0.75) !important;
+  outline-offset: 2px;
+}
