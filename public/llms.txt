@@ -1,0 +1,49 @@
+# Sandronnn — Bagas Sandrianto Siregar
+
+> Official portfolio of Bagas Sandrianto Siregar (known as **Sandronnn**), a 21-year-old Vibe Coder, Web Developer, Graphic Designer, and 7th-semester Informatics Engineering student at Universitas Nahdlatul Ulama Sunan Giri Bojonegoro, East Java, Indonesia.
+
+## Overview
+- **Full Name**: Bagas Sandrianto Siregar
+- **Brand / Handle**: Sandronnn
+- **Role**: Vibe Coder & Informatics Engineering Student
+- **Location**: Bojonegoro, East Java, Indonesia
+- **Languages**: English, Indonesian
+
+## About
+Bagas Sandrianto Siregar builds functional websites, institutional information systems, and clean visual designs, while exploring IoT and modern digital technologies through academic, personal, and real-world projects.
+
+## Education
+- **Universitas Nahdlatul Ulama Sunan Giri Bojonegoro** (2023 — Present): B.Sc. in Informatics Engineering, Faculty of Science and Technology.
+- **SMA IT Syakur Al Marzuqi** (2020 — 2023): Mathematics and Natural Sciences (NPSN: 20577741).
+- **SMP IT Syakur Al Marzuqi** (2017 — 2020): Junior High School (NPSN: 20554814).
+- **SD IT Syakur Al Marzuqi** (2011 — 2017): Elementary School (NPSN: 20577738).
+
+## Experience
+- **Web Developer** at PPTQ Al Lathifiyah Marzuqi (2024 — Present)
+- **Graphic Designer** at PPTQ Al Lathifiyah Marzuqi (2022 — Present)
+- **Robotics Extracurricular Mentor** at MTs Tahfidz Al Lathifiyah (2025 — Present)
+- **IT & Digital Project Developer** — Independent Projects (2024 — Present)
+
+## Selected Projects
+- **PSB Al Lathifiyah**: New student admission web platform (CodeIgniter 3, MySQL, Tailwind CSS).
+- **ZISCare**: Zakat, infaq, and alms management web application (CodeIgniter 3, Tailwind CSS, MySQL).
+- **Internal Data & Information Center (PIDI)**: Foundation internal data management and information integration system (PHP, CodeIgniter 3, MySQL).
+
+## Certifications
+- **Komdigi (Digital Talent Academy)**: Fundamental & Intermediate Associate Network Administrator (National, 2026).
+- **Komdigi (Micro Skill)**: Cyber Security, Account Breach Prevention, Programming Concepts, No-Code AI Studio, Data Science (2026).
+- **Komdigi × Ruangguru × ASEAN Foundation**: AI Literacy for Educators — AI Ready ASEAN (2026).
+- **Dicoding Indonesia**: Dicoding Academy Certificate (2025).
+- **Growia**: Software Tester Certificate (2024).
+- **Kemnaker**: Training & Competency Certificates (2024).
+
+## Skills
+HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, CodeIgniter, MySQL, REST API, Python, Flutter, Firebase, Git, GitHub, Figma.
+
+## Contact & Links
+- **Website**: https://sandronn.vercel.app/
+- **Email**: sandriantosiregar07@gmail.com
+- **WhatsApp / Phone**: +62 881-7020-813
+- **GitHub**: https://github.com/sandrianto07
+- **LinkedIn**: https://www.linkedin.com/in/bagas-sandrianto-5a135643b/
+- **Instagram**: https://www.instagram.com/saans.ajaaa/
