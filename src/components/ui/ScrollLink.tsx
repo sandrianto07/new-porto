@@ -24,10 +24,12 @@ export default function ScrollLink({
 }) {
   return (
     <Link
-      href="/"
+      href={id === "home" ? "/" : `/#${id}`}
       onClick={(e) => {
-        e.preventDefault();
-        scrollToSection(id);
+        if (document.getElementById(id)) {
+          e.preventDefault();
+          scrollToSection(id);
+        }
         onClick?.();
       }}
       className={className}
