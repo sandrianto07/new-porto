@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
+import { useRef } from "react";
 import {
   motion,
   useMotionValue,
@@ -11,7 +10,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Braces, Cpu, Database } from "lucide-react";
-import { Depth } from "@/components/ui/Tilt3D";
+import LanyardIdCard from "@/components/ui/LanyardIdCard";
 import { ScrollLayer } from "@/components/ui/ScrollParallax3D";
 import ScrollLink from "@/components/ui/ScrollLink";
 import { useLang } from "@/components/providers/LanguageProvider";
@@ -59,7 +58,6 @@ export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { t, lang } = useLang();
-  const [photoOk, setPhotoOk] = useState(true);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -68,7 +66,6 @@ export default function HeroSection() {
   const sp = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.35 });
 
   const gridY = useTransform(sp, [0, 1], [0, 54]);
-  const ringY = useTransform(sp, [0, 1], [0, -64]);
   const photoY = useTransform(sp, [0, 1], [0, -24]);
   const jsonY = useTransform(sp, [0, 1], [0, 56]);
   const cubeY = useTransform(sp, [0, 1], [0, -86]);
@@ -82,8 +79,6 @@ export default function HeroSection() {
   const sx = useSpring(px, { stiffness: 80, damping: 16 });
   const sy = useSpring(py, { stiffness: 80, damping: 16 });
 
-  const rotateY = useTransform(sx, [-1, 1], [-24, 24]);
-  const rotateX = useTransform(sy, [-1, 1], [18, -18]);
   const textShadow = useTransform([sx, sy], ([x, y]: number[]) => extrude(x, y));
 
   function onMove(e: React.PointerEvent<HTMLElement>) {
@@ -151,9 +146,24 @@ export default function HeroSection() {
               Siregar.
             </motion.h1>
 
-            <p className="mt-12 max-w-xl text-base leading-8 text-[#b9a3aa] sm:text-lg">
+            <p className="mt-10 max-w-xl text-base leading-8 text-[#b9a3aa] sm:text-lg">
               {pick(PROFILE.description, lang)}
             </p>
+
+            {/* Pilar fokus singkat agar langsung terbaca */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {(lang === "id"
+                ? ["Full-Stack Web", "Vibe Coding", "Desain Visual", "IoT & Robotika"]
+                : ["Full-Stack Web", "Vibe Coding", "Visual Design", "IoT & Robotics"]
+              ).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#d9c6cc]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </ScrollLayer>
 
           <ScrollLayer speed={28} tilt={4} pop={false} className="mt-9">
@@ -180,134 +190,84 @@ export default function HeroSection() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-          <div
-            className="relative mx-auto aspect-[480/540] w-full max-w-[480px]"
-            style={{ perspective: 1400 }}
-          >
+          <div className="relative mx-auto w-full max-w-[480px] pt-2">
+            {/* ID Card 3D dengan Lanyard yang bisa ditarik & dilepaskan */}
+            <motion.div style={{ y: reduce ? 0 : photoY }} className="relative z-20">
+              <LanyardIdCard
+                photoSrc={PHOTO_SRC}
+                photoAlt={t.hero.photoAlt}
+                name={PROFILE.name}
+                role={t.hero.role}
+                location={pick(PROFILE.location, lang)}
+                dragHint={lang === "id" ? "Tarik & lepas" : "Drag & release"}
+              />
+            </motion.div>
+
+            {/* jendela kode di depan sudut kiri bawah tanpa menutupi ID Card */}
             <motion.div
-              className="absolute inset-0"
-              style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+              style={{ y: reduce ? 0 : jsonY }}
+              className="pointer-events-none absolute -left-[4%] bottom-[8%] z-30 hidden w-[40%] sm:block sm:-left-[10%]"
             >
-              {/* lapisan belakang */}
               <motion.div
-                aria-hidden
-                className="absolute inset-[4%] rounded-[3rem] border border-white/10 bg-gradient-to-b from-[#2a1219]/70 to-transparent"
-                style={{ transform: "translateZ(-130px)", y: reduce ? 0 : ringY }}
-              />
-              <motion.div
-                aria-hidden
-                className="absolute left-[8%] top-[18%] aspect-square w-[84%] rounded-full border border-[#f0a0b5]/20"
-                style={{ transform: "translateZ(-60px)", y: reduce ? 0 : ringY }}
-              />
-
-              {/* kartu foto */}
-              <motion.div
-                className="absolute left-[17%] top-[9%] h-[80%] w-[66%] rounded-[2rem] border border-white/20 bg-gradient-to-br from-[#b02f5c] via-[#7a1d38] to-[#3a0e1d] p-3 shadow-[0_40px_80px_-20px_rgba(140,35,71,.6)]"
-                style={{ transformStyle: "preserve-3d", y: reduce ? 0 : photoY }}
+                animate={reduce ? undefined : { y: [0, -8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#170c10]/95 p-3 shadow-2xl"
               >
-                <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/20" />
-
-                <Depth z={40} className="relative h-full w-full">
-                  <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] bg-[#3a0e1d]">
-                    {photoOk ? (
-                      <Image
-                        src={PHOTO_SRC}
-                        alt={t.hero.photoAlt}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 320px, 70vw"
-                        className="origin-center -translate-y-11 scale-[1.32] object-cover object-top"
-                        onError={() => setPhotoOk(false)}
-                      />
-                    ) : (
-                      <div className="grid h-full place-items-center px-4 text-center">
-                        <span className="text-3xl font-black tracking-tight text-white/90 sm:text-4xl">
-                          Sandronnn
-                        </span>
-                      </div>
-                    )}
-                    <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2a0d16] to-transparent" />
-                  </div>
-                </Depth>
-
-                <Depth z={95} className="absolute bottom-5 right-5 max-w-[48%] text-right">
-                  <p className="text-xs font-semibold sm:text-sm">{t.hero.role}</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-white/75 sm:text-xs">
-                    {pick(PROFILE.location, lang)}
-                  </p>
-                </Depth>
-                <Depth z={115} className="absolute left-5 top-5 rounded-full bg-black/45 px-3 py-1 text-xs font-bold backdrop-blur-sm">
-                  Sandronnn
-                </Depth>
-              </motion.div>
-
-              {/* jendela kode */}
-              <motion.div
-                style={{ z: 110, y: reduce ? 0 : jsonY }}
-                className="absolute bottom-[5%] -left-[2%] w-[45%] sm:-left-[4%] sm:w-[44%]"
-              >
-                <motion.div
-                  animate={reduce ? undefined : { y: [0, -8, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-[#170c10] p-2.5 shadow-2xl sm:p-3"
-                >
-                  <div className="mb-2 flex gap-1.5">
-                    <i className="h-2 w-2 rounded-full bg-[#f0a0b5]" />
-                    <i className="h-2 w-2 rounded-full bg-white/25" />
-                    <i className="h-2 w-2 rounded-full bg-white/25" />
-                  </div>
-                  <div className="font-mono text-[9px] leading-4 text-[#f6ecef]/85 sm:text-[10px]">
-                    {CODE.map(([kw, rest], i) => (
-                      <div key={i} className="whitespace-pre">
-                        <span className="text-[#f0a0b5]">{kw}</span>
-                        {rest}
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              {/* chip melayang */}
-              {CHIPS.map(({ label, icon: Icon, pos, z, dur }, i) => (
-                <motion.div
-                  key={label}
-                  style={{ z, y: reduce ? 0 : chipYs[i] }}
-                  className={`absolute ${pos}`}
-                >
-                  <motion.div
-                    animate={reduce ? undefined : { y: [0, -12, 0] }}
-                    transition={{ duration: dur, repeat: Infinity, ease: "easeInOut" }}
-                    className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#241218] px-3 py-1.5 text-[11px] font-semibold shadow-xl sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
-                  >
-                    <Icon size={14} className="text-[#f0a0b5]" /> {label}
-                  </motion.div>
-                </motion.div>
-              ))}
-
-              {/* kubus berputar */}
-              <motion.div
-                aria-hidden
-                style={{ z: 60, y: reduce ? 0 : cubeY, transformStyle: "preserve-3d" }}
-                className="absolute right-[4%] top-[-1%] h-[84px] w-[84px] scale-75 sm:right-[8%] sm:scale-100"
-              >
-                <motion.div
-                  className="relative h-full w-full"
-                  style={{ transformStyle: "preserve-3d" }}
-                  animate={reduce ? undefined : { rotateX: 360, rotateY: 360 }}
-                  transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                >
-                  {CUBE_FACES.map((f) => (
-                    <div
-                      key={f}
-                      className="absolute inset-0 border border-[#f0a0b5]/60 bg-[#8c2347]/20"
-                      style={{ transform: `${f} translateZ(42px)` }}
-                    />
+                <div className="mb-2 flex gap-1.5">
+                  <i className="h-2 w-2 rounded-full bg-[#f0a0b5]" />
+                  <i className="h-2 w-2 rounded-full bg-white/25" />
+                  <i className="h-2 w-2 rounded-full bg-white/25" />
+                </div>
+                <div className="font-mono text-[9px] leading-4 text-[#f6ecef]/85 sm:text-[10px]">
+                  {CODE.map(([kw, rest], i) => (
+                    <div key={i} className="whitespace-pre">
+                      <span className="text-[#f0a0b5]">{kw}</span>
+                      {rest}
+                    </div>
                   ))}
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* chip melayang */}
+            {CHIPS.map(({ label, icon: Icon, pos, dur }, i) => (
+              <motion.div
+                key={label}
+                style={{ y: reduce ? 0 : chipYs[i] }}
+                className={`pointer-events-none absolute z-30 ${pos}`}
+              >
+                <motion.div
+                  animate={reduce ? undefined : { y: [0, -12, 0] }}
+                  transition={{ duration: dur, repeat: Infinity, ease: "easeInOut" }}
+                  className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#241218] px-3 py-1.5 text-[11px] font-semibold shadow-xl sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
+                >
+                  <Icon size={14} className="text-[#f0a0b5]" /> {label}
                 </motion.div>
+              </motion.div>
+            ))}
+
+            {/* kubus berputar */}
+            <motion.div
+              aria-hidden
+              style={{ y: reduce ? 0 : cubeY, transformStyle: "preserve-3d" }}
+              className="pointer-events-none absolute right-[4%] top-[2%] z-10 h-[72px] w-[72px] scale-75 sm:right-[6%] sm:scale-100"
+            >
+              <motion.div
+                className="relative h-full w-full"
+                style={{ transformStyle: "preserve-3d" }}
+                animate={reduce ? undefined : { rotateX: 360, rotateY: 360 }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              >
+                {CUBE_FACES.map((f) => (
+                  <div
+                    key={f}
+                    className="absolute inset-0 border border-[#f0a0b5]/60 bg-[#8c2347]/20"
+                    style={{ transform: `${f} translateZ(36px)` }}
+                  />
+                ))}
               </motion.div>
             </motion.div>
           </div>
-          <p className="mt-6 text-center text-xs text-[#8f7a82]">{t.hero.hint}</p>
           </motion.div>
         </ScrollLayer>
       </div>

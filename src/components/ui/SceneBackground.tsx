@@ -173,18 +173,18 @@ export default function SceneBackground() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const still = Boolean(reduce || isMobile);
+  const still = Boolean(reduce);
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.5 });
   const zero = useMotionValue(0.5);
-  const p = still ? zero : smooth;
+  const p = still || isMobile ? zero : smooth;
 
   const loop = useMotionValue(0);
   const boostRef = useRef(0);
   const lastPosRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (still) return;
+    if (still || isMobile) return;
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const prev = lastPosRef.current;
@@ -196,21 +196,23 @@ export default function SceneBackground() {
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", onPointerMove);
-  }, [still]);
+  }, [still, isMobile]);
 
   useAnimationFrame((_time, delta) => {
     if (still) return;
     const dt = Math.min(delta, 50) / 1000;
-    const baseSpeed = 0.035;
+    const baseSpeed = isMobile ? 0.025 : 0.035;
     loop.set(loop.get() + dt * (baseSpeed + boostRef.current));
     boostRef.current *= Math.pow(0.92, delta / 16);
   });
 
-  const dotX = useTransform(loop, (loopVal) => (still ? "0px" : `${(loopVal * 42) % 34}px`));
+  const dotX = useTransform(loop, (loopVal) =>
+    still || isMobile ? "0px" : `${(loopVal * 42) % 34}px`
+  );
   const dotY = useTransform(
     [p, loop],
     ([scrollVal, loopVal]: number[]) =>
-      still ? "0px" : `${-scrollVal * 700 - ((loopVal * 28) % 34)}px`
+      still || isMobile ? "0px" : `${-scrollVal * 700 - ((loopVal * 28) % 34)}px`
   );
 
   return (
