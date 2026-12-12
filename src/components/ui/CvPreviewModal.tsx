@@ -90,10 +90,10 @@ export default function CvPreviewModal({ open, onClose }: Props) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25 }}
-            className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#1b0f14] text-[#f6ecef] shadow-2xl"
+            className="relative flex max-h-[76dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#1b0f14] text-[#f6ecef] shadow-2xl sm:max-h-[86vh]"
           >
             {/* Header Modal */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 sm:px-6">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-3.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-[#d9c6cc]">
                 <ShieldCheck size={13} className="text-[#f0a0b5]" />
                 {copy.badge}
@@ -109,7 +109,7 @@ export default function CvPreviewModal({ open, onClose }: Props) {
             </div>
 
             {/* Isi CV */}
-            <div className="relative flex-1 overflow-y-auto bg-[#12090c] p-5 sm:p-8">
+            <div className="relative flex-1 overflow-y-auto overscroll-contain bg-[#12090c] p-4 sm:p-8">
               <div
                 className={`space-y-6 transition duration-200 ${
                   obscured ? "opacity-10 blur-xl" : "opacity-100"
