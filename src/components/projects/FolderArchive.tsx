@@ -14,6 +14,7 @@ type Project = {
   name: Localized;
   type: Localized;
   description: Localized;
+  highlight: Localized;
   stack: string[];
   image: string;
   url: string;
@@ -40,6 +41,10 @@ const WEB_PROJECTS: Project[] = [
       id: "Aplikasi web untuk memindai dan mengoreksi lembar jawaban komputer (LJK) secara otomatis dan cepat.",
       en: "Web application for scanning and grading optical answer sheets (LJK/OMR) automatically and accurately.",
     },
+    highlight: {
+      id: "Mempercepat proses koreksi ujian dari hitungan jam menjadi hitungan detik.",
+      en: "Speeds up exam sheet grading from hours down to seconds.",
+    },
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     image: "/project/koreksi.png",
     url: "https://koreksi-soal-mts.vercel.app",
@@ -55,6 +60,10 @@ const WEB_PROJECTS: Project[] = [
       id: "Platform penerimaan santri baru dengan pengelolaan pendaftaran, administrasi, dan pembayaran.",
       en: "New student admission platform covering registration, administration, and payments.",
     },
+    highlight: {
+      id: "Mendigitalisasi alur pendaftaran, verifikasi berkas, dan administrasi santri baru.",
+      en: "Digitized registration workflow, document verification, and student admissions.",
+    },
     stack: ["CodeIgniter 3", "MySQL", "Tailwind CSS"],
     image: "/project/psb.png",
     url: "https://psb.allathifiyyah.com",
@@ -66,6 +75,10 @@ const WEB_PROJECTS: Project[] = [
     description: {
       id: "Website layanan pengelolaan zakat, infak, dan sedekah.",
       en: "A website for managing zakat, infaq, and alms services.",
+    },
+    highlight: {
+      id: "Mempermudah pencatatan donasi serta transparansi penyaluran ZIS.",
+      en: "Streamlined donation tracking and transparent ZIS fund distribution.",
     },
     stack: ["CodeIgniter 3", "Tailwind CSS", "MySQL"],
     image: "/project/ziscare.png",
@@ -82,6 +95,10 @@ const WEB_PROJECTS: Project[] = [
       id: "Sistem pendataan alumni berbasis web untuk menghimpun, mengelola, dan memperbarui data alumni secara terstruktur.",
       en: "Web-based alumni data system for collecting, managing, and updating alumni records systematically.",
     },
+    highlight: {
+      id: "Menghimpun database alumni lintas angkatan dalam satu portal terpusat.",
+      en: "Centralized cross-cohort alumni database in a single web portal.",
+    },
     stack: ["CodeIgniter 3", "PHP", "MySQL"],
     image: "/project/sipa.png",
     url: "https://sipa.allathifiyyah.com",
@@ -97,6 +114,10 @@ const MAINTENANCE_PROJECTS: Project[] = [
       id: "Pemeliharaan berkala, pembaruan konten, serta penjagaan performa dan keamanan portal utama yayasan.",
       en: "Routine maintenance, content updates, and performance & security upkeep for the foundation's main portal.",
     },
+    highlight: {
+      id: "Menjaga ketersediaan portal utama yayasan tetap stabil, cepat, dan terbarui.",
+      en: "Kept the foundation's main portal fast, up-to-date, and reliably online.",
+    },
     stack: ["Web Maintenance", "Performance", "Security"],
     image: "/project/maintenance/portal.png",
     url: "https://allathifiyyah.com",
@@ -108,6 +129,10 @@ const MAINTENANCE_PROJECTS: Project[] = [
     description: {
       id: "Perawatan website resmi SMA Islam Terpadu, pembaruan informasi akademik, dan optimalisasi tampilan.",
       en: "Maintenance of the official SMA Islam Terpadu website, academic updates, and UI optimization.",
+    },
+    highlight: {
+      id: "Memastikan informasi sekolah dan pengumuman akademik tersaji rapi setiap saat.",
+      en: "Ensured school info and academic announcements stay accurate and clean.",
     },
     stack: ["Web Maintenance", "UI Updates", "Monitoring"],
     image: "/project/maintenance/sma.png",
@@ -121,6 +146,10 @@ const MAINTENANCE_PROJECTS: Project[] = [
       id: "Pengelolaan teknis, perbaikan berkala, dan pemeliharaan website informasi MTs Tahfidz Al Lathifiyah.",
       en: "Technical management, routine fixes, and ongoing maintenance for the MTs Tahfidz Al Lathifiyah website.",
     },
+    highlight: {
+      id: "Menjaga uptime dan kelancaran akses informasi bagi wali santri dan siswa.",
+      en: "Maintained high uptime and smooth information access for parents and students.",
+    },
     stack: ["Web Maintenance", "Bug Fixes", "Uptime"],
     image: "/project/maintenance/mts.png",
     url: "https://mts.allathifiyyah.com",
@@ -132,6 +161,10 @@ const MAINTENANCE_PROJECTS: Project[] = [
     description: {
       id: "Perawatan sistem website PPTQ Al Lathifiyah, pembaruan informasi publik, serta dukungan teknis berkelanjutan.",
       en: "Ongoing maintenance for the PPTQ Al Lathifiyah website, public updates, and technical support.",
+    },
+    highlight: {
+      id: "Mendukung operasional publikasi pesantren lewat perawatan dan backup rutin.",
+      en: "Supported boarding school communications via routine upkeep and backups.",
     },
     stack: ["Web Maintenance", "Backup", "Technical Support"],
     image: "/project/maintenance/pondok.png",
@@ -297,6 +330,9 @@ export default function FolderArchive() {
                           </h4>
                           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#b9a3aa]">
                             {pick(p.description, lang)}
+                          </p>
+                          <p className="mt-2 rounded-lg border border-white/5 bg-white/[0.03] px-2.5 py-1.5 text-[11px] leading-snug text-[#f0a0b5]/90">
+                            ✦ {pick(p.highlight, lang)}
                           </p>
                         </Depth>
                       </div>

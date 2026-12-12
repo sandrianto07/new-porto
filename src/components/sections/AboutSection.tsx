@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowUpRight, MapPin, GraduationCap, Code2 } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Code2, FileText, GraduationCap, MapPin } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Tilt3D, { Depth } from "@/components/ui/Tilt3D";
 import { ScrollLayer } from "@/components/ui/ScrollParallax3D";
 import ScrollLink from "@/components/ui/ScrollLink";
+import CvPreviewModal from "@/components/ui/CvPreviewModal";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { pick } from "@/lib/i18n";
 import { PROFILE } from "@/lib/constants";
@@ -14,6 +16,7 @@ const ICONS = [GraduationCap, Code2, MapPin];
 
 export default function AboutSection() {
   const { t, lang } = useLang();
+  const [cvOpen, setCvOpen] = useState(false);
 
   return (
     <section id="about" className="section-padding">
@@ -35,12 +38,21 @@ export default function AboutSection() {
                 </Depth>
                 <Depth z={80} className="mt-9">
                   <ScrollLayer speed={10}>
-                    <ScrollLink
-                      id="contact"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-8px_rgba(140,35,71,0.7)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
-                    >
-                      {t.about.connect} <ArrowUpRight size={16} />
-                    </ScrollLink>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <ScrollLink
+                        id="contact"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-8px_rgba(140,35,71,0.7)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
+                      >
+                        {t.about.connect} <ArrowUpRight size={16} />
+                      </ScrollLink>
+                      <button
+                        type="button"
+                        onClick={() => setCvOpen(true)}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-[#f6ecef] transition hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
+                      >
+                        <FileText size={16} /> {t.about.viewCv}
+                      </button>
+                    </div>
                   </ScrollLayer>
                 </Depth>
               </Tilt3D>
@@ -73,6 +85,8 @@ export default function AboutSection() {
           </div>
         </div>
       </div>
+
+      <CvPreviewModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </section>
   );
 }

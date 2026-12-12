@@ -31,6 +31,7 @@ const id = {
     title: "Profil & Latar Belakang",
     desc: "Mengenal perjalanan, minat, dan hal-hal yang saya kerjakan di dunia teknologi.",
     connect: "Mari terhubung",
+    viewCv: "Lihat CV",
     cards: [
       { title: "Pendidikan", value: "S1 Teknik Informatika", detail: "Universitas Nahdlatul Ulama Sunan Giri" },
       { title: "Minat Utama", value: "Pengembangan Web & Sistem", detail: "Membangun produk digital yang bermanfaat" },
@@ -119,6 +120,7 @@ const en: Dict = {
     title: "Profile & Background",
     desc: "Get to know my journey, my interests, and what I work on in the world of technology.",
     connect: "Let's connect",
+    viewCv: "View CV",
     cards: [
       { title: "Education", value: "B.Sc. in Informatics Engineering", detail: "Universitas Nahdlatul Ulama Sunan Giri" },
       { title: "Main Interest", value: "Web & System Development", detail: "Building useful digital products" },
