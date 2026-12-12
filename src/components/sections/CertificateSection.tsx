@@ -46,6 +46,21 @@ const YEAR_FOLDERS: CertificateFolder[] = [
     front: "#c08a2e",
     certificates: [
       {
+        id: 20260,
+        title: {
+          id: "Fundamental Cybersecurity (Nasional)",
+          en: "Fundamental Cybersecurity (National)",
+        },
+        issuer: "Komdigi × Google (DEX)",
+        category: "Digital Talent Academy",
+        year: "2026",
+        description: {
+          id: "Pelatihan dan sertifikasi nasional dasar-dasar keamanan siber (DEX) hasil kolaborasi Komdigi bersama Google.",
+          en: "National cybersecurity fundamentals training and certification (DEX) in collaboration between Komdigi and Google.",
+        },
+        url: "/certificate/2026/Sertifikat_BAGAS SANDRIANTO SIREGAR_Fundamental Cybersecurity - DEX - Google - Nasional.pdf",
+      },
+      {
         id: 20261,
         title: {
           id: "Fundamental of Associate Network Administrator (Nasional)",
@@ -255,8 +270,8 @@ const CERTIFICATE_FOLDERS: CertificateFolder[] = [
     id: "cert-all",
     title: { id: "Semua Sertifikat", en: "All Certificates" },
     description: {
-      id: "Buka seluruh 13 sertifikat & pelatihan dari tahun 2024–2026.",
-      en: "Open all 13 certificates & trainings from 2024–2026.",
+      id: "Buka seluruh 14 sertifikat & pelatihan dari tahun 2024–2026.",
+      en: "Open all 14 certificates & trainings from 2024–2026.",
     },
     back: "#1b3a4b",
     front: "#2a607a",

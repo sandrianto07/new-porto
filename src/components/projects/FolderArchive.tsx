@@ -30,6 +30,21 @@ type FolderDef = {
 
 const WEB_PROJECTS: Project[] = [
   {
+    id: 8,
+    name: {
+      id: "Koreksi LJK Otomatis — MTs",
+      en: "Automated LJK/OMR Grader — MTs",
+    },
+    type: { id: "Aplikasi Web", en: "Web Application" },
+    description: {
+      id: "Aplikasi web untuk memindai dan mengoreksi lembar jawaban komputer (LJK) secara otomatis dan cepat.",
+      en: "Web application for scanning and grading optical answer sheets (LJK/OMR) automatically and accurately.",
+    },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/project/koreksi.png",
+    url: "https://koreksi-soal-mts.vercel.app",
+  },
+  {
     id: 1,
     name: {
       id: "PSB — Penerimaan Santri Baru",

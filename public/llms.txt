@@ -25,6 +25,7 @@ Bagas Sandrianto Siregar builds functional websites, institutional information s
 - **IT & Digital Project Developer** — Independent Projects (2024 — Present)
 
 ## Selected Projects
+- **Automated LJK/OMR Grader — MTs** (https://koreksi-soal-mts.vercel.app): Web application for automatically scanning and grading LJK/OMR answer sheets (Next.js, TypeScript, Tailwind CSS).
 - **PSB — New Student Admission (Penerimaan Santri Baru)** (https://psb.allathifiyyah.com): New student admission web platform (CodeIgniter 3, MySQL, Tailwind CSS).
 - **ZISCare** (https://ziscare.com): Zakat, infaq, and alms management web application (CodeIgniter 3, Tailwind CSS, MySQL).
 - **SIPA — Alumni Data System (Sistem Pendataan Alumni)** (https://sipa.allathifiyyah.com): Web-based alumni data management system (CodeIgniter 3, PHP, MySQL).
@@ -36,6 +37,7 @@ Bagas Sandrianto Siregar builds functional websites, institutional information s
 - **Web PPTQ Al Lathifiyah** (https://web.allathifiyyah.com)
 
 ## Certifications
+- **Komdigi × Google (DEX)**: Fundamental Cybersecurity (National, 2026).
 - **Komdigi (Digital Talent Academy)**: Fundamental & Intermediate Associate Network Administrator (National, 2026).
 - **Komdigi (Micro Skill)**: Cyber Security, Account Breach Prevention, Programming Concepts, No-Code AI Studio, Data Science (2026).
 - **Komdigi × Ruangguru × ASEAN Foundation**: AI Literacy for Educators — AI Ready ASEAN (2026).
