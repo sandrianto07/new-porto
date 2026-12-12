@@ -66,6 +66,9 @@ export default function AccessibilityWidget() {
 
   // Audio state
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
+  const volumeRef = useRef(0.4);
   const [trackIndex, setTrackIndex] = useState(0);
   const [audioEnabled, setAudioEnabled] = useState(true);
   const audioEnabledRef = useRef(true);
@@ -90,11 +93,51 @@ export default function AccessibilityWidget() {
     root.classList.toggle("a11y-highlight-links", highlightLinks);
   }, [fontScale, highContrast, reduceMotion, highlightLinks]);
 
+  const applyVolume = (vol: number) => {
+    volumeRef.current = vol;
+    const audio = audioRef.current;
+    const gain = gainNodeRef.current;
+    const ctx = audioCtxRef.current;
+    if (audio) {
+      audio.muted = vol <= 0;
+      audio.volume = gain ? 1 : vol;
+    }
+    if (gain && ctx) {
+      gain.gain.setTargetAtTime(vol, ctx.currentTime, 0.015);
+    }
+  };
+
+  const ensureAudioGraph = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audioCtxRef.current) {
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const source = ctx.createMediaElementSource(audio);
+        const gain = ctx.createGain();
+        gain.gain.value = volumeRef.current;
+        source.connect(gain);
+        gain.connect(ctx.destination);
+        audio.volume = 1;
+        audio.muted = volumeRef.current <= 0;
+        audioCtxRef.current = ctx;
+        gainNodeRef.current = gain;
+      } catch {
+        // Fallback ke HTMLAudioElement.volume jika Web Audio tidak tersedia
+      }
+    }
+    if (audioCtxRef.current?.state === "suspended") {
+      audioCtxRef.current.resume().catch(() => {});
+    }
+  };
+
   // Sinkronkan volume audio
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = volume;
-    }
+    applyVolume(volume);
   }, [volume]);
 
   // Pilih lagu awal yang berbeda dari reload sebelumnya & putar saat interaksi pertama
@@ -148,6 +191,7 @@ export default function AccessibilityWidget() {
     };
 
     const onFirstInteraction = () => {
+      ensureAudioGraph();
       tryPlay();
     };
 
@@ -177,9 +221,10 @@ export default function AccessibilityWidget() {
 
     const audio = audioRef.current;
     if (!audio) return;
+    ensureAudioGraph();
     audio.preload = "auto";
     audio.src = encodeURI(TRACKS[nextIdx].src);
-    audio.volume = volume;
+    applyVolume(volumeRef.current);
     audio.load();
     audio
       .play()
@@ -201,6 +246,7 @@ export default function AccessibilityWidget() {
       setAudioEnabled(false);
       audioEnabledRef.current = false;
     } else {
+      ensureAudioGraph();
       setAudioEnabled(true);
       audioEnabledRef.current = true;
       try {
@@ -484,9 +530,14 @@ export default function AccessibilityWidget() {
                       min={0}
                       max={100}
                       value={Math.round(volume * 100)}
-                      onChange={(e) => setVolume(Number(e.target.value) / 100)}
+                      onChange={(e) => {
+                        ensureAudioGraph();
+                        const next = Number(e.target.value) / 100;
+                        setVolume(next);
+                        applyVolume(next);
+                      }}
                       aria-label={labels.volume}
-                      className="h-1.5 flex-1 cursor-pointer accent-[#f0a0b5]"
+                      className="h-5 flex-1 cursor-pointer touch-none accent-[#f0a0b5]"
                     />
                     <span className="w-8 text-right font-mono text-[11px] text-[#f0a0b5]">
                       {Math.round(volume * 100)}%
