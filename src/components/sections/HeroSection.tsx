@@ -99,7 +99,7 @@ export default function HeroSection() {
       id="home"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative flex min-h-screen items-center overflow-hidden pb-24 pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32"
     >
       {/* lantai grid berperspektif */}
       <motion.div
@@ -128,16 +128,16 @@ export default function HeroSection() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <ScrollLayer speed={-12}>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-[#d9c6cc]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-[#d9c6cc] sm:mb-7">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               {t.hero.badge}
             </div>
 
-            <p className="mb-3 text-sm font-semibold text-[#f0a0b5]">{pick(PROFILE.greeting, lang)}</p>
+            <p className="mb-2.5 text-sm font-semibold text-[#f0a0b5] sm:mb-3">{pick(PROFILE.greeting, lang)}</p>
 
             <motion.h1
               style={{ textShadow }}
-              className="text-[2.6rem] font-black leading-[0.95] tracking-[-0.05em] text-[#fbeff2] sm:text-6xl xl:text-[5.4rem]"
+              className="text-[clamp(2.9rem,13.5vw,3.75rem)] font-black leading-[0.95] tracking-[-0.05em] text-[#fbeff2] sm:text-6xl xl:text-[5.4rem]"
             >
               Bagas
               <br />
@@ -146,12 +146,12 @@ export default function HeroSection() {
               Siregar.
             </motion.h1>
 
-            <p className="mt-10 max-w-xl text-base leading-8 text-[#b9a3aa] sm:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-7 text-[#b9a3aa] sm:mt-10 sm:text-lg sm:leading-8">
               {pick(PROFILE.description, lang)}
             </p>
 
             {/* Pilar fokus singkat agar langsung terbaca */}
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2 sm:mt-6">
               {(lang === "id"
                 ? ["Full-Stack Web", "Vibe Coding", "Desain Visual", "IoT & Robotika"]
                 : ["Full-Stack Web", "Vibe Coding", "Visual Design", "IoT & Robotics"]
@@ -166,7 +166,7 @@ export default function HeroSection() {
             </div>
           </ScrollLayer>
 
-          <ScrollLayer speed={28} tilt={4} pop={false} className="mt-9">
+          <ScrollLayer speed={28} tilt={4} pop={false} className="mt-7 sm:mt-9">
             <div className="flex flex-wrap gap-3">
               <ScrollLink
                 id="projects"
