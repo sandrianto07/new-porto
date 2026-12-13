@@ -46,6 +46,21 @@ const YEAR_FOLDERS: CertificateFolder[] = [
     front: "#c08a2e",
     certificates: [
       {
+        id: 20269,
+        title: {
+          id: "Getting Started with Cisco Packet Tracer",
+          en: "Getting Started with Cisco Packet Tracer",
+        },
+        issuer: "Cisco Networking Academy",
+        category: "Networking",
+        year: "2026",
+        description: {
+          id: "Sertifikat penyelesaian kursus dasar simulasi, konfigurasi perangkat, dan pemecahan masalah jaringan menggunakan Cisco Packet Tracer.",
+          en: "Course completion certificate covering network simulation, device configuration, and troubleshooting with Cisco Packet Tracer.",
+        },
+        url: "/certificate/2026/Getting_Started_with_Cisco_Packet_Tracer_certificate_sandriantosiregar07-gmail-com_d429e252-a52c-4216-ae7a-6d160a547cce.pdf",
+      },
+      {
         id: 20260,
         title: {
           id: "Fundamental Cybersecurity (Nasional)",
@@ -265,17 +280,19 @@ const YEAR_FOLDERS: CertificateFolder[] = [
   },
 ];
 
+const ALL_CERTIFICATES = YEAR_FOLDERS.flatMap((folder) => folder.certificates);
+
 const CERTIFICATE_FOLDERS: CertificateFolder[] = [
   {
     id: "cert-all",
     title: { id: "Semua Sertifikat", en: "All Certificates" },
     description: {
-      id: "Buka seluruh 14 sertifikat & pelatihan dari tahun 2024–2026.",
-      en: "Open all 14 certificates & trainings from 2024–2026.",
+      id: `Buka seluruh ${ALL_CERTIFICATES.length} sertifikat & pelatihan dari tahun 2024–2026.`,
+      en: `Open all ${ALL_CERTIFICATES.length} certificates & trainings from 2024–2026.`,
     },
     back: "#1b3a4b",
     front: "#2a607a",
-    certificates: YEAR_FOLDERS.flatMap((folder) => folder.certificates),
+    certificates: ALL_CERTIFICATES,
   },
   ...YEAR_FOLDERS,
 ];
