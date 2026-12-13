@@ -403,9 +403,9 @@ export default function CertificateSection() {
                   {active.certificates.map((c, i) => (
                     <motion.div
                       key={c.id}
-                      initial={{ opacity: 0, y: 24, rotateY: -12, transformPerspective: 1000 }}
-                      animate={{ opacity: 1, y: 0, rotateY: 0 }}
-                      transition={{ delay: 0.06 + i * 0.04, type: "spring", stiffness: 120, damping: 16 }}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: Math.min(i * 0.03, 0.24) }}
                     >
                       <Tilt3D
                         max={8}

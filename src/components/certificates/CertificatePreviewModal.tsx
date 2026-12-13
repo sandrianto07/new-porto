@@ -95,6 +95,8 @@ export default function CertificatePreviewModal({
 
     let cancelled = false;
     container.innerHTML = "";
+    let activeTask: ReturnType<typeof import("pdfjs-dist")["getDocument"]> | null = null;
+    let activePdf: import("pdfjs-dist").PDFDocumentProxy | null = null;
 
     async function renderPdf() {
       setLoading(true);
@@ -103,16 +105,23 @@ export default function CertificatePreviewModal({
         const pdfjsLib = await import("pdfjs-dist");
         pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
-        const loadingTask = pdfjsLib.getDocument({ url: encodeURI(certificate!.url) });
-        const pdf = await loadingTask.promise;
+        activeTask = pdfjsLib.getDocument({
+          url: encodeURI(certificate!.url),
+          disableAutoFetch: true,
+        });
+        activePdf = await activeTask.promise;
         if (cancelled) return;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const maxWidth = Math.min(720, container!.clientWidth || 680);
+        const isMobile = window.innerWidth < 768;
+        const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+        const maxWidth = Math.min(isMobile ? 540 : 720, container!.clientWidth || 680);
 
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const page = await pdf.getPage(pageNum);
-          if (cancelled) return;
+        for (let pageNum = 1; pageNum <= activePdf.numPages; pageNum++) {
+          const page = await activePdf.getPage(pageNum);
+          if (cancelled) {
+            page.cleanup();
+            return;
+          }
 
           const baseViewport = page.getViewport({ scale: 1 });
           const scale = (maxWidth / baseViewport.width) * dpr;
@@ -127,10 +136,14 @@ export default function CertificatePreviewModal({
           canvas.oncontextmenu = (ev) => ev.preventDefault();
           canvas.ondragstart = (ev) => ev.preventDefault();
 
-          const ctx = canvas.getContext("2d");
-          if (!ctx) continue;
+          const ctx = canvas.getContext("2d", { alpha: false });
+          if (!ctx) {
+            page.cleanup();
+            continue;
+          }
 
           await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+          page.cleanup();
           if (cancelled) return;
 
           container!.appendChild(canvas);
@@ -138,6 +151,12 @@ export default function CertificatePreviewModal({
       } catch {
         if (!cancelled) setError(true);
       } finally {
+        try {
+          await activePdf?.cleanup();
+        } catch {}
+        try {
+          await activeTask?.destroy();
+        } catch {}
         if (!cancelled) setLoading(false);
       }
     }
@@ -146,6 +165,11 @@ export default function CertificatePreviewModal({
 
     return () => {
       cancelled = true;
+      activeTask?.destroy().catch(() => {});
+      container.querySelectorAll("canvas").forEach((c) => {
+        c.width = 0;
+        c.height = 0;
+      });
       container.innerHTML = "";
     };
   }, [certificate]);

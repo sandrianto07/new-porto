@@ -5,9 +5,50 @@ import { Award } from "lucide-react";
 
 const thumbCache = new Map<string, string>();
 
+let pdfjsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
+function getPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("pdfjs-dist").then((lib) => {
+      lib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      return lib;
+    });
+  }
+  return pdfjsPromise;
+}
+
+// Antrean render agar HP tidak memproses belasan PDF sekaligus (cegah OOM / reload)
+let activeJobs = 0;
+const jobQueue: Array<() => void> = [];
+
+function getMaxConcurrent() {
+  if (typeof window !== "undefined" && window.innerWidth < 768) return 1;
+  return 2;
+}
+
+function enqueuePdfJob<T>(task: () => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const run = () => {
+      activeJobs++;
+      task()
+        .then(resolve, reject)
+        .finally(() => {
+          activeJobs--;
+          const next = jobQueue.shift();
+          if (next) next();
+        });
+    };
+
+    if (activeJobs < getMaxConcurrent()) {
+      run();
+    } else {
+      jobQueue.push(run);
+    }
+  });
+}
+
 /**
  * Merender halaman 1 PDF sertifikat ke <canvas> sebagai pratinjau kartu,
- * dengan cache memori agar tampil instan saat dibuka/hover ulang.
+ * dengan antrean render & pembersihan memori agar ringan di ponsel.
  */
 export default function CertificateThumb({
   url,
@@ -37,7 +78,7 @@ export default function CertificateThumb({
           observer.disconnect();
         }
       },
-      { rootMargin: "120px" }
+      { rootMargin: "40px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -47,21 +88,39 @@ export default function CertificateThumb({
     if (!visible || cachedSrc) return;
     let cancelled = false;
 
-    async function renderFirstPage() {
-      try {
-        const pdfjsLib = await import("pdfjs-dist");
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+    enqueuePdfJob(async () => {
+      if (cancelled) return;
+      const existing = thumbCache.get(url);
+      if (existing) {
+        setCachedSrc(existing);
+        setStatus("ready");
+        return;
+      }
 
-        const pdf = await pdfjsLib.getDocument({ url: encodeURI(url) }).promise;
+      let loadingTask: ReturnType<typeof import("pdfjs-dist")["getDocument"]> | null = null;
+      let pdf: import("pdfjs-dist").PDFDocumentProxy | null = null;
+      let page: import("pdfjs-dist").PDFPageProxy | null = null;
+
+      try {
+        const pdfjsLib = await getPdfJs();
         if (cancelled) return;
 
-        const page = await pdf.getPage(1);
+        loadingTask = pdfjsLib.getDocument({
+          url: encodeURI(url),
+          disableAutoFetch: true,
+          disableStream: true,
+        });
+        pdf = await loadingTask.promise;
+        if (cancelled) return;
+
+        page = await pdf.getPage(1);
         if (cancelled) return;
 
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        const targetWidth = 300;
+        const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+        const targetWidth = isMobile ? 220 : 280;
         const baseViewport = page.getViewport({ scale: 1 });
         const scale = targetWidth / baseViewport.width;
         const viewport = page.getViewport({ scale });
@@ -69,25 +128,37 @@ export default function CertificateThumb({
         canvas.width = viewport.width;
         canvas.height = viewport.height;
 
-        const ctx = canvas.getContext("2d");
+        const ctx = canvas.getContext("2d", { alpha: false });
         if (!ctx) return;
 
         await page.render({ canvasContext: ctx, viewport, canvas }).promise;
         if (cancelled) return;
 
         try {
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
           thumbCache.set(url, dataUrl);
           setCachedSrc(dataUrl);
+          // Bebaskan buffer bitmap canvas setelah menjadi JPEG ringkas
+          canvas.width = 0;
+          canvas.height = 0;
         } catch {}
 
         setStatus("ready");
       } catch {
         if (!cancelled) setStatus("error");
+      } finally {
+        try {
+          page?.cleanup();
+        } catch {}
+        try {
+          await pdf?.cleanup();
+        } catch {}
+        try {
+          await loadingTask?.destroy();
+        } catch {}
       }
-    }
+    });
 
-    renderFirstPage();
     return () => {
       cancelled = true;
     };
