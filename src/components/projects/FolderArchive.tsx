@@ -277,7 +277,7 @@ export default function FolderArchive() {
                 <button
                   onClick={() => setSelected(null)}
                   aria-label={t.projects.closeBtn}
-                  className="rounded-full border border-white/10 p-3 transition hover:bg-white/10"
+                  className="btn-3d-icon rounded-full border border-white/15 p-3 text-[#f6ecef] hover:border-[#f0a0b5]/50 hover:text-[#f0a0b5]"
                 >
                   <X size={18} />
                 </button>
@@ -293,7 +293,7 @@ export default function FolderArchive() {
                   >
                     <Tilt3D
                       max={8}
-                      className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a1620] to-[#1f1117] p-4 transition hover:border-[#f0a0b5]/35"
+                      className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a1620] to-[#1f1117] p-4 transition-colors duration-150 hover:border-[#f0a0b5]/35"
                     >
                       <div>
                         <Depth z={20} className="mb-4">
@@ -312,7 +312,7 @@ export default function FolderArchive() {
                               rel="noreferrer"
                               className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-black/25 opacity-100 transition duration-200 focus-visible:opacity-100 sm:bg-black/50 sm:opacity-0 sm:backdrop-blur-[2px] sm:group-hover:opacity-100"
                             >
-                              <span className="inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-[#a62b57]">
+                              <span className="btn-3d-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white">
                                 <ExternalLink size={14} /> {t.projects.visit}
                               </span>
                             </a>

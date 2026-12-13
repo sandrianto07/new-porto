@@ -10,6 +10,7 @@ import {
   Mail,
   MapPin,
   Phone,
+  Printer,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -54,6 +55,7 @@ export default function CvPreviewModal({ open, onClose }: Props) {
     lang === "id"
       ? {
           badge: "Pratinjau CV Terproteksi",
+          printBtn: "Cetak CV",
           close: "Tutup pratinjau CV",
           summary: "Ringkasan Profil",
           experience: "Pengalaman",
@@ -62,6 +64,7 @@ export default function CvPreviewModal({ open, onClose }: Props) {
         }
       : {
           badge: "Protected CV Preview",
+          printBtn: "Print CV",
           close: "Close CV preview",
           summary: "Profile Summary",
           experience: "Experience",
@@ -93,19 +96,30 @@ export default function CvPreviewModal({ open, onClose }: Props) {
             className="relative flex max-h-[76dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#1b0f14] text-[#f6ecef] shadow-2xl sm:max-h-[86vh]"
           >
             {/* Header Modal */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-3.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-[#d9c6cc]">
                 <ShieldCheck size={13} className="text-[#f0a0b5]" />
                 {copy.badge}
               </span>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={copy.close}
-                className="rounded-full border border-white/10 p-2 transition hover:bg-white/10"
-              >
-                <X size={18} />
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href={`/cv?lang=${lang}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-3d-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white"
+                >
+                  <Printer size={13} />
+                  <span>{copy.printBtn}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={copy.close}
+                  className="btn-3d-icon rounded-full border border-white/15 p-2 text-[#f6ecef]"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
             {/* Isi CV */}

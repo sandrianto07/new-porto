@@ -59,9 +59,9 @@ export default function LanyardIdCard({
   const hx = useMotionValue(0.5);
   const hy = useMotionValue(0.5);
   const hActive = useMotionValue(0);
-  const shx = useSpring(hx, { stiffness: 170, damping: 18, mass: 0.5 });
-  const shy = useSpring(hy, { stiffness: 170, damping: 18, mass: 0.5 });
-  const sha = useSpring(hActive, { stiffness: 200, damping: 24 });
+  const shx = useSpring(hx, { stiffness: 450, damping: 32, mass: 0.2 });
+  const shy = useSpring(hy, { stiffness: 450, damping: 32, mass: 0.2 });
+  const sha = useSpring(hActive, { stiffness: 420, damping: 28, mass: 0.2 });
 
   const hoverRotateY = useTransform(shx, [0, 1], [-6, 6]);
   const hoverRotateX = useTransform(shy, [0, 1], [6, -6]);

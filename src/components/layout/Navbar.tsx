@@ -196,14 +196,14 @@ export default function Navbar() {
           <LangToggle />
           <a
             href={`mailto:${PROFILE.email}`}
-            className="hidden items-center gap-2 rounded-full bg-gradient-to-b from-[#f6ecef] to-[#e6d1d8] px-4 py-2 text-xs font-semibold text-[#2a0d16] shadow-[0_6px_16px_-4px_rgba(240,160,181,0.45),inset_0_1px_0_rgba(255,255,255,0.9)] transition hover:-translate-y-0.5 hover:from-[#f0a0b5] hover:to-[#e089a1] md:flex"
+            className="btn-3d-light hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#2a0d16] md:flex"
           >
             {t.nav.talk} <ArrowUpRight size={14} />
           </a>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-full border border-white/10 bg-white/5 p-2 transition hover:bg-white/10 md:hidden"
+            className="btn-3d-icon rounded-full border border-white/15 p-2 text-[#f6ecef] md:hidden"
             aria-label={t.nav.toggleMenu}
             aria-expanded={menuOpen}
           >

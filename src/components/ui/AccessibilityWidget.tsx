@@ -660,7 +660,7 @@ export default function AccessibilityWidget() {
             aria-label={labels.openBtn}
             aria-expanded={open}
             title={labels.title}
-            className="relative grid h-11 w-11 place-items-center rounded-full border border-[#f0a0b5]/35 bg-[#1b0f14]/90 text-[#f0a0b5] shadow-[0_10px_24px_-8px_rgba(140,35,71,0.55)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#f0a0b5] hover:bg-[#8c2347] hover:text-white"
+            className="btn-3d-icon relative grid h-11 w-11 place-items-center rounded-full border border-[#f0a0b5]/35 text-[#f0a0b5] backdrop-blur-xl hover:border-[#f0a0b5] hover:text-white"
           >
             <Accessibility size={19} />
             {playing && (

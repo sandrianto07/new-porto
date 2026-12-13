@@ -53,7 +53,7 @@ export default function Footer() {
                   rel="noreferrer"
                   aria-label={s.name}
                   title={s.name}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-[#d9c6cc] transition hover:border-[#f0a0b5]/60 hover:bg-[#8c2347]/40 hover:text-[#f0a0b5]"
+                  className="btn-3d-icon grid h-9 w-9 place-items-center rounded-full border border-white/15 text-[#d9c6cc] hover:border-[#f0a0b5]/60 hover:text-[#f0a0b5]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -65,7 +65,7 @@ export default function Footer() {
               rel="noreferrer"
               aria-label="WhatsApp"
               title="WhatsApp"
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-[#d9c6cc] transition hover:border-[#f0a0b5]/60 hover:bg-[#8c2347]/40 hover:text-[#f0a0b5]"
+              className="btn-3d-icon grid h-9 w-9 place-items-center rounded-full border border-white/15 text-[#d9c6cc] hover:border-[#f0a0b5]/60 hover:text-[#f0a0b5]"
             >
               <WhatsAppIcon className="h-4 w-4" />
             </a>
@@ -73,7 +73,7 @@ export default function Footer() {
               href={`mailto:${PROFILE.email}`}
               aria-label="Email"
               title={PROFILE.email}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-[#d9c6cc] transition hover:border-[#f0a0b5]/60 hover:bg-[#8c2347]/40 hover:text-[#f0a0b5]"
+              className="btn-3d-icon grid h-9 w-9 place-items-center rounded-full border border-white/15 text-[#d9c6cc] hover:border-[#f0a0b5]/60 hover:text-[#f0a0b5]"
             >
               <Mail className="h-4 w-4" />
             </a>

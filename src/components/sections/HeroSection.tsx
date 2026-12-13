@@ -170,13 +170,13 @@ export default function HeroSection() {
             <div className="flex flex-wrap gap-3">
               <ScrollLink
                 id="projects"
-                className="inline-flex items-center gap-3 rounded-full bg-[#8c2347] px-6 py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-8px_rgba(140,35,71,.8)] transition hover:-translate-y-1 hover:bg-[#a62b57]"
+                className="btn-3d-primary inline-flex items-center gap-3 rounded-full px-6 py-4 text-sm font-semibold text-white"
               >
                 {t.hero.explore} <ArrowUpRight size={17} />
               </ScrollLink>
               <ScrollLink
                 id="contact"
-                className="rounded-full border border-white/15 bg-white/5 px-6 py-4 text-sm font-semibold transition hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
+                className="btn-3d-secondary rounded-full border border-white/15 px-6 py-4 text-sm font-semibold hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
               >
                 {t.hero.contact}
               </ScrollLink>

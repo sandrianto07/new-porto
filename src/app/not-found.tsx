@@ -42,7 +42,7 @@ function Content() {
             <p className="mt-4 text-sm leading-relaxed text-[#b9a3aa]">{t.notFound.desc}</p>
             <Link
               href="/"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-8px_rgba(140,35,71,0.8)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
+              className="btn-3d-primary mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white"
             >
               <ArrowLeft size={16} /> {t.notFound.back}
             </Link>

@@ -37,16 +37,16 @@ export default function Tilt3D({
 }: TiltProps) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
-  const tiltMax = Math.min(max * 0.4, 6);
-  const hoverScale = Math.min(scale, 1.012);
+  const tiltMax = Math.min(max * 1.15, 11);
+  const hoverScale = Math.min(Math.max(scale, 1.022), 1.035);
 
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
   const active = useMotionValue(0);
 
-  const sx = useSpring(x, { stiffness: 170, damping: 18, mass: 0.5 });
-  const sy = useSpring(y, { stiffness: 170, damping: 18, mass: 0.5 });
-  const sa = useSpring(active, { stiffness: 200, damping: 24 });
+  const sx = useSpring(x, { stiffness: 450, damping: 32, mass: 0.2 });
+  const sy = useSpring(y, { stiffness: 450, damping: 32, mass: 0.2 });
+  const sa = useSpring(active, { stiffness: 420, damping: 28, mass: 0.2 });
 
   const rotateY = useTransform(sx, [0, 1], [-tiltMax, tiltMax]);
   const rotateX = useTransform(sy, [0, 1], [tiltMax, -tiltMax]);
@@ -54,7 +54,7 @@ export default function Tilt3D({
 
   const gx = useTransform(sx, (v) => `${v * 100}%`);
   const gy = useTransform(sy, (v) => `${v * 100}%`);
-  const glareBg = useMotionTemplate`radial-gradient(360px circle at ${gx} ${gy}, rgba(255,255,255,0.07), transparent 60%)`;
+  const glareBg = useMotionTemplate`radial-gradient(380px circle at ${gx} ${gy}, rgba(255,255,255,0.14), rgba(240,160,181,0.05) 35%, transparent 65%)`;
 
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType === "touch" || !wrapRef.current) return;
@@ -80,9 +80,18 @@ export default function Tilt3D({
       style={{ perspective: 1100 }}
     >
       <motion.div
-        style={{ rotateX, rotateY, scale: s, transformStyle: "preserve-3d" }}
-        className={`relative will-change-transform ${className}`}
+        style={{
+          rotateX,
+          rotateY,
+          scale: s,
+          transformStyle: "preserve-3d",
+        }}
+        className={`relative shadow-[0_18px_36px_-12px_rgba(0,0,0,0.75),0_8px_20px_-10px_rgba(140,35,71,0.32),inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-2px_0_rgba(0,0,0,0.45)] will-change-transform ${className}`}
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10"
+        />
         {children}
         {glare && !reduce && (
           <motion.div
@@ -106,7 +115,7 @@ export function Depth({
   className?: string;
   children: ReactNode;
 }) {
-  const depthZ = Math.round(z * 0.35);
+  const depthZ = Math.round(z * 0.85);
   return (
     <div
       className={className}

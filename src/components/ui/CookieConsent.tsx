@@ -101,14 +101,14 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={() => choose("essential")}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-[#d9c6cc] transition hover:bg-white/10 hover:text-white"
+                  className="btn-3d-secondary rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-[#d9c6cc] hover:border-[#f0a0b5]/50 hover:text-white"
                 >
                   {copy.essential}
                 </button>
                 <button
                   type="button"
                   onClick={() => choose("accepted")}
-                  className="rounded-full bg-[#8c2347] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_-6px_rgba(140,35,71,0.8)] transition hover:bg-[#a62b57]"
+                  className="btn-3d-primary rounded-full px-4 py-2 text-xs font-bold text-white"
                 >
                   {copy.accept}
                 </button>

@@ -102,7 +102,7 @@ export default function ExperienceSection() {
                           >
                             <Tilt3D
                               max={6}
-                              className={`group relative overflow-hidden rounded-2xl border p-5 transition sm:p-6 ${
+                              className={`group relative overflow-hidden rounded-2xl border p-5 transition-colors duration-150 sm:p-6 ${
                                 item.current
                                   ? "border-[#f0a0b5]/55 bg-gradient-to-br from-[#3d1526] via-[#241019] to-[#140a0e] shadow-[0_24px_50px_-20px_rgba(240,160,181,0.42)] ring-1 ring-[#f0a0b5]/25"
                                   : "border-white/10 bg-gradient-to-br from-[#231218] to-[#160b0f] hover:border-[#f0a0b5]/35"
@@ -208,7 +208,7 @@ export default function ExperienceSection() {
                         <ScrollLayer speed={10 + (index % 2) * 8} tilt={4} tiltY={-2}>
                           <Tilt3D
                             max={6}
-                            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#251319] to-[#170c10] p-5 transition hover:border-[#f0a0b5]/40 sm:p-6"
+                            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#251319] to-[#170c10] p-5 transition-colors duration-150 hover:border-[#f0a0b5]/40 sm:p-6"
                           >
                           <div
                             aria-hidden

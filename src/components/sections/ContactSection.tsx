@@ -32,7 +32,7 @@ export default function ContactSection() {
                 href={`https://wa.me/${PROFILE.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#8c2347] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_-8px_rgba(140,35,71,.75)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
+                className="btn-3d-primary inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-white"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 {t.contact.whatsappCta}
@@ -40,7 +40,7 @@ export default function ContactSection() {
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-[#f6ecef] transition hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
+                className="btn-3d-secondary inline-flex items-center gap-2.5 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-[#f6ecef] hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
               >
                 <Mail size={16} />
                 {t.contact.emailCta}
@@ -99,7 +99,7 @@ export default function ContactSection() {
                     rel="noreferrer"
                     aria-label={s.name}
                     title={s.name}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-[#f6ecef] transition hover:border-[#f0a0b5]/60 hover:bg-[#8c2347]/40 hover:text-[#f0a0b5]"
+                    className="btn-3d-icon grid h-10 w-10 place-items-center rounded-full border border-white/15 text-[#f6ecef] hover:border-[#f0a0b5]/60 hover:text-[#f0a0b5]"
                   >
                     <Icon className="h-[18px] w-[18px]" />
                   </a>

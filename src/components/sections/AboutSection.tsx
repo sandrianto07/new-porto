@@ -41,14 +41,14 @@ export default function AboutSection() {
                     <div className="flex flex-wrap items-center gap-3">
                       <ScrollLink
                         id="contact"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#8c2347] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-8px_rgba(140,35,71,0.7)] transition hover:-translate-y-0.5 hover:bg-[#a62b57]"
+                        className="btn-3d-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white"
                       >
                         {t.about.connect} <ArrowUpRight size={16} />
                       </ScrollLink>
                       <button
                         type="button"
                         onClick={() => setCvOpen(true)}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-[#f6ecef] transition hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
+                        className="btn-3d-secondary inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-[#f6ecef] hover:border-[#f0a0b5] hover:text-[#f0a0b5]"
                       >
                         <FileText size={16} /> {t.about.viewCv}
                       </button>

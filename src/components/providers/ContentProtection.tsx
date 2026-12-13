@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ShieldAlert } from "lucide-react";
 
 type NoticeKey = "restricted" | "screenshot";
@@ -21,12 +22,15 @@ const MESSAGES: Record<NoticeKey, { id: string; en: string }> = {
  * dan shortcut Inspect Element / DevTools, disertai toast peringatan kustom.
  */
 export default function ContentProtection() {
+  const pathname = usePathname();
+  const isCvPrintPage = pathname === "/cv";
   const [shielded, setShielded] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const shieldTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
+    if (isCvPrintPage) return;
     const showToast = (key: NoticeKey) => {
       const isEn = document.documentElement.lang === "en";
       setToast(isEn ? MESSAGES[key].en : MESSAGES[key].id);
@@ -137,7 +141,9 @@ export default function ContentProtection() {
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, []);
+  }, [isCvPrintPage]);
+
+  if (isCvPrintPage) return null;
 
   return (
     <>
